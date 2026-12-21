@@ -394,6 +394,11 @@ the added procedures</h3>
 <h2 id="terminology"><a href="#terminology"></a>Terminology</h2>
 
 <p>
+  Everything in a boxed labeled “Note,” “Rationale,” or “Example”
+  is non-normative.
+</p>
+
+<p>
   All references to IEEE 754 refer to its 2019 revision.
 </p>
 
@@ -861,9 +866,8 @@ flonums.</p>
 </div>
 
 <p>
-  Radix of the floating point representation. For binary representations
-  such as binary64, this is 2. The variable <var>b</var> is set to this
-  value throughout this SRFI.
+  Radix of the floating point representation.
+  The variable <var>b</var> is set to this value throughout this SRFI.
 </p>
 
 <div class="feature" id="fl-fast-fma">
@@ -902,7 +906,7 @@ flonums.</p>
 
 <p>
   The maximum exponent a normalized floating point number can have,
-  represented as an exact integer. For binary64 numbers, this is 1023.
+  represented as an exact integer.
 </p>
 
 <div class="feature" id="fl-minimum-normalized-exponent">
@@ -911,9 +915,7 @@ flonums.</p>
 </div>
 
 <p>
-  The minimum exponent a normalized floating point number can have, represented as an exact integer. For IEEE 754 representations, this is
-  <code>(- 1 fl-maximum-exponent)</code>.
-</p>
+  The minimum exponent a normalized floating point number can have, represented as an exact integer.</p>
 
 <div class="feature" id="fl-minimum-exponent">
 <span class="category">(srfi 276 ⟨library⟩)<br>value</span>
@@ -921,7 +923,8 @@ flonums.</p>
 </div>
 
 <p>
-  The minimum exponent of any non-zero floating point number.
+  The minimum exponent of any non-zero floating point number, represented
+  as if it was normalized.
 </p>
 
 <div class="feature" id="fl-greatest">
@@ -976,6 +979,38 @@ flonums.</p>
 </div>
 <p>Size of the flonum in bytes as an exact integer. For the binary64 representation, this
    is 8.</p>
+
+<div class="boxed">
+  <p>
+    <span class="boxed-tag">Example:</span> The following are the constant
+    values for binary64 numbers:
+  </p>
+  <table>
+    <tr><th>Constant</th><th>Value</th></tr>
+    <tr><td><code><a href="#fl-radix">fl-radix</a></code></td>
+        <td>2</td></tr>
+    <tr><td><code><a href="#fl-precision">fl-precision</a></code></td>
+        <td>53</td></tr>
+    <tr><td><code><a href="#fl-maximum-exponent">fl-maximum-exponent</a></code></td>
+        <td>1023</td></tr>
+    <tr><td><code><a href="#fl-minimum-normalized-exponent">fl-minimum-normalized-exponent</a></code></td>
+        <td>&minus;1022</td></tr>
+    <tr><td><code><a href="#fl-minimum-exponent">fl-minimum-exponent</a></code></td>
+        <td>&minus;1022</td></tr>
+    <tr><td><code><a href="#fl-minimum-exponent">fl-minimum-exponent</a></code></td>
+        <td>&minus;1074</td></tr>
+    <tr><td><code><a href="#fl-greatest">fl-greatest</a></code></td>
+        <td>≈1.7976931348623157 × 10<sup>308</sup></td></tr>
+    <tr><td><code><a href="#fl-least">fl-least</a></code></td>
+        <td>5.0 × 10<sup>&minus;324</sup></td></tr>
+    <tr><td><code><a href="#fl-least-normal">fl-least-normal</a></code></td>
+        <td>≈2.2250738585072014 × 10<sup>&minus;308</sup></td></tr>
+    <tr><td><code><a href="#fl-epsilon">fl-epsilon</a></code></td>
+        <td>≈2.220446049250313 × 10<sup>&minus;16</sup></td></tr>
+    <tr><td><code><a href="#fl-byte-width">fl-byte-width</a></code></td>
+        <td>8</td></tr>
+  </table>
+</div>
 
 <h3 id="constructors"><a href="#constructors"></a>Constructors</h3>
 
