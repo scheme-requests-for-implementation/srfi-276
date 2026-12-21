@@ -501,15 +501,20 @@ the added procedures</h3>
 
 <table>
   <tr><th>Exponent</th><th>Representation</th></tr>
-  <tr><td><code>s</code></td><td>binary16</td></tr>
   <tr><td><code>f</code></td><td>binary32</td></tr>
   <tr><td><code>d</code></td><td>binary64</td></tr>
 </table>
 
 <p>
+  This SRFI makes no recommendation for the <code>s</code> exponent.
+  Possible representations for <code>s</code> include
+  binary16, bfloat16, or one of the numerous minifloat formats.
+</p>
+
+<p>
   Because there is not a lot of hardware with binary128 support,
   this SRFI makes no recommendation for the <code>l</code> exponent.
-  Some formats that could be used for <code>l</code> include
+  Possible representations for <code>l</code> include
   binary128, x87 <code>long double</code>, and so-called
   “double-double” arithmetic (see <a href="#dekker1971">Dekker 1971</a>
   and <a href="#JoldesMullerPopescu2017">Joldes, Muller, and Popescu 2017</a>).
@@ -530,8 +535,8 @@ the added procedures</h3>
 
 <p>
   The mapping of exponents in “<a href="reader-syntax">Reader syntax suggestions</a>”
-  is used. In addition, the exponent marker <code>l</code> creates
-  binary128 numbers.
+  is used. In addition, the exponent marker <code>s</code> creates binary16 numbers
+  and <code>l</code> creates binary128 numbers.
 </p>
 
 <h2 id="argument-convention"><a href="#argument-convention"></a>Argument conventions</h2>
