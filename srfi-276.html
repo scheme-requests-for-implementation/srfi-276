@@ -220,7 +220,12 @@ between this SRFI and other standards</a></li>
 </ol>
 
 <h2 id="rationale"><a href="#rationale"></a>Rationale</h2>
+
 <p><em>This section is non-normative.</em></p>
+<blockquote>
+  <p>Nothing brings fear to my heart more than a floating point number.</p>
+  <p>— <a href="https://youtu.be/HB5TrK7A4pI?t=672">Gerald Sussman</a></p>
+</blockquote>
 
 <p>
   Standard Scheme doesn’t give specifics about the precision and range
@@ -393,6 +398,13 @@ the added procedures</h3>
 </p>
 
 <p>
+  When an operation is <dfn>implementation defined</dfn>, then
+  the behavior for that operation is not specified by this SRFI.
+  The implementation should document what choice or procedure they use
+  for that behavior.
+</p>
+
+<p>
   A <dfn>representation</dfn> is a type of inexact real number that has fixed
   properties. Examples include binary32, binary64, and posit32
   (<a href="#posit2022">Gustafson 2022</a>). IEEE formats have fixed
@@ -403,7 +415,11 @@ the added procedures</h3>
   The <dfn>rounding mode</dfn> is the global method by which an
   implementation rounds flonum results when they the infinitely precise
   value does not fit in the flonum representation. The default rounding
-  mode is implementation defined.
+  mode is implementation defined. and should be the IEEE 754 mode
+  roundTiesToEven.
+</p>
+
+<p>
   An operation is <dfn>correctly rounded</dfn> if the returned value is
   the same as if the operation were calculated to infinite precision, and
   then rounded to fit in the resulting representation according to the
@@ -411,32 +427,19 @@ the added procedures</h3>
 </p>
 
 <p>
-  When an operation is <dfn>implementation defined</dfn>, then
-  the behavior for that operation is not specified by this SRFI.
-  The implementation should document what choice or procedure they use
-  for that behavior.
-</p>
-
-<p>
   A <dfn>NaN</dfn> is a special flonum that is returned when no other
   sensible flonum return value exists. NaNs are based off of IEEE 754
   NaNs, but can also correspond to NaR in posit arithmetic.
-</p>
-
-<p>
-  <dfn>Signaling NaN</dfn> and <dfn>quiet NaN</dfn> are two categories
+  <dfn>Signaling NaN</dfn> and <dfn>quiet NaN</dfn> are the two categories
   of NaNs. Implementations and representations should differentiate
   between the two. If an implementation or representation does not
   differentiate between the two, then all NaNs must be considered quiet.
-  Thus, if an implementation has only quiet NaNs, then statements about
-  the behavior of procedures on signaling NaNs are ignored.
 </p>
 
 <p>
   A <dfn>floating-point exception</dfn> is a flag in an environment that
   is raised if a floating point operation does something exceptional,
   such as overflow. They are not the same as Scheme exceptions.
-  Some operations raise a floating-point exception on certain arguments.
   Implementations that support
   the floating point exception library should raise floating-point
   exceptions when generic arithmetic is done in such a way that would
@@ -479,7 +482,7 @@ the added procedures</h3>
   If a procedure <var>f</var> is <dfn>even</dfn>, then for each non-NaN
   flonum <var>fl</var> that the procedure will return a non-NaN flonum
   for, then <code>(fl=? (<var>f</var> <var>fl</var>) (<var>f</var> (fl- <var>fl</var>)))</code>
-  returns true always.
+  returns true.
 </p>
 
 <p>
