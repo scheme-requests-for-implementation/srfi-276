@@ -82,6 +82,7 @@ Output:
       ((fl>? a 1.0)
        (maybe-raise-flexceptions! 'invalid-operation)
        +nan.0)
+      ((fl=? a 1.0) +0.0)
       ((fl<? a 0.5)
        ;; FIXME: This might cause precision loss.
        ;; Maybe instead just use Sollya to generate a polynomial?

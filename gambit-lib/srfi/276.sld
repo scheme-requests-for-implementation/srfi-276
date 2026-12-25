@@ -4,8 +4,7 @@
   (import (rename (except gambit let-values let*-values)
                   (fltruncate %fltruncate)
                   (flnumerator %flnumerator)
-                  (fldenominator %fldenominator)
-                  (fl+* %fl+*)))
+                  (fldenominator %fldenominator)))
   ;;; Constants
   (export fl-radix fl-precision fl-maximum-exponent fl-fast-fl+*
           fl-minimum-exponent fl-minimum-normalized-exponent
@@ -52,8 +51,6 @@
              body0 body1 ...)))))
 
     (c-declare "#include <float.h>")
-    (c-declare "#include <fenv.h>")
-    (c-declare "#pragma STDC FENV_ACCESS ON")
     (define fl-radix
       ((c-lambda () int "___return(FLT_RADIX);")))
     (define fl-precision
@@ -166,7 +163,6 @@ ___return(exp);")))
            (rename fl> fl>?)
            (rename fl<= fl<=?)
            (rename fl>= fl>=?)
-           fl!=?
            fltotal=? fltotal<? fltotal>? fltotal<=? fltotal>=?
            flunordered? flordered?
            flinteger?
@@ -176,7 +172,6 @@ ___return(exp);")))
            flnan?
            flnormal? flsubnormal?)
    (include "../../lib/srfi/276.total.scm")
-   (include "../../lib/srfi/276.fl-not-equal.scm")
    (begin
      (define flunordered?
        (c-lambda (double double) bool "___return(isunordered(___arg1, ___arg2));"))
@@ -197,31 +192,7 @@ ___return(exp);")))
    (include "../../lib/srfi/276.maxmin.scm")
    (begin
      (define fl+*
-       ;; This works around a bug in musl. This should be removed when
-       ;; it gets fixed.
-       (if fl-fast-fl+*
-           %fl+*
-             (lambda (x y z)
-               (let ((res (%fl+* x y z)))
-                 (if (flzero? res)
-                     (let ((b1 (flsign-negative? x))
-                           (b2 (flsign-negative? y))
-                           (b3 (flsign-negative? z)))
-#| Special cases:
-    0.0    ; (0.0 0.0 0.0)
-    0.0    ; (0.0 0.0 -0.0)
-    0.0    ; (0.0 -0.0 0.0)
-    -0.0   ; (0.0 -0.0 -0.0)
-    0.0    ; (-0.0 0.0 0.0)
-    -0.0   ; (-0.0 0.0 -0.0)
-    0.0    ; (-0.0 -0.0 0.0)
-    0.0    ; (-0.0 -0.0 -0.0)
-|#
-                       (cond
-                         ((and (not b1) b2 b3) -0.0)
-                         ((and b1 (not b2) b3) -0.0)
-                         (else 0.0)))
-                       res)))))
+       (c-lambda (double double double) double  "fma"))
      (define (flabsdiff x y)
        (flabs (fl- x y)))
      (define flposdiff
@@ -250,25 +221,12 @@ ___return(exp);")))
      (define flround-away
        (c-lambda (double) double "round")))
    ;;; Integer division
-   (export flquotient
-           (rename fltruncate-remainder flremainder)
-           (rename flquotient fltruncate-quotient)
+   (export (rename fltruncate-remainder flremainder)
            fltruncate-remainder
            flremquo
-           flround-quotient
            flround-remainder)
    (include "276.fltruncate-remainder.scm")
    (begin
-     (define flquotient
-       (c-lambda (double double) double "\
-int rounding_mode = fegetround();
-double result = ___arg1/___arg2;
-if (!isinf(result)) {
-  fesetround(FE_TOWARDZERO);
-  result = ___arg1/___arg2;
-  fesetround(rounding_mode);
-}
-  ___return(copysign(trunc(result), result));"))
      (define (flremquo x y)
        (let* ((v (make-f64vector 1))
               (remquo (c-lambda (double double scheme-object) int "\
@@ -277,8 +235,6 @@ ___F64VECTORSET(___arg3, ___FIX(0), remquo(___arg1, ___arg2, &q));
 ___return(q);"))
               (q (remquo x y v)))
          (values (f64vector-ref v 0) q)))
-     (define (flround-quotient x y)
-       (flround-away (fl/ x y)))
      (define flround-remainder
        (c-lambda (double double) double "remainder")))
    ;;; Exponents

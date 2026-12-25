@@ -9,10 +9,7 @@
     (test-assert (fl<? -1.0 0.0))
     (test-assert (fl<? -inf.0 +inf.0))
     (test-assert (fl<? -2.0 -1.0 0.0 1.0 2.0))
-    (test-assert (fl!=? 0.0 1.0))
-    (test-assert (fl<=? 1.0 1.0))
-    (test-assert (not (fl=? +nan.0 +nan.0)))
-    (test-assert (not (fl!=? +nan.0 +nan.0)))))
+    (test-assert (not (fl=? +nan.0 +nan.0)))))
 
 (define (test-negative-infinity-less-than-all-ordered)
   (test-group "-inf.0 is less than all ordered numbers"

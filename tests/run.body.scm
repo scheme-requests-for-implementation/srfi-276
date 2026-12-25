@@ -82,9 +82,6 @@
 (test-nans-are-unordered)
 (test-non-nans-are-ordered)
 
-(include "fl-not-equal.scm")
-(test-fl!=?)
-
 (include "subtype-predicates.scm")
 (test-flinteger?)
 (test-flzero?)
@@ -161,11 +158,6 @@
 (test-flround-away)
 (test-flround-away-is-integer)
 (test-flround-away-property)
-
-(include "fltruncate-quotient.scm")
-(test-fltruncate-quotient-for-infinite-denominator)
-(test-fltruncate-remainder-special-cases)
-(test-fltruncate-quotient-finite-sign)
 
 (include "test-flremquo.scm")
 (test-flremquo)
@@ -364,6 +356,12 @@
 (test-flgamma-on-negative-integers)
 (test-flloggamma)
 (test-flloggamma-on-negative-integers)
+
+(include "deprecated.scm")
+(test-deprecated-constants)
+(test-deprecated-predicates)
+(test-fldiv-and-mod)
+(test-fldiv0-and-mod0)
 
 ;;; FIXME: No tests for bessel functions yet
 

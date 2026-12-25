@@ -4,6 +4,12 @@
   (test-group "flasinpi"
     (test-values (flasinpi 0.0) '(0.0))
     (test-values (flasinpi -0.0) '(-0.0))
+    (test-approximate (flasinpi (flsinpi 0.25))
+                      0.25
+                      1e-10)
+    (test-approximate (flasinpi (flsinpi 0.50))
+                      0.50
+                      1e-10)
     (test-assert "(flasinpi 1.1)"
       (true-and-raises 'invalid-operation
         (flnan? (flasinpi 1.1))))))
@@ -26,6 +32,12 @@
 (define (test-flacospi)
   (test-group "flacospi"
     (test-values (flacospi 1.0) '(0.0))
+    (test-approximate (flacospi (flcospi 0.25))
+                      0.25
+                      1e-10)
+    (test-approximate (flacospi (flcospi 0.50))
+                      0.50
+                      1e-10)
     (test-assert "(flacospi x>1.0)"
       (true-and-raises 'invalid-operation
         (flnan? (flacospi (fladjacent 1.0 +inf.0)))))))
@@ -47,6 +59,12 @@
   (test-group "flatanpi single argument case"
     (test-values (flatanpi 0.0) '(0.0))
     (test-values (flatanpi -0.0) '(-0.0))
+    (test-approximate (flatanpi (fltanpi 0.25))
+                      0.25
+                      1e-10)
+    (test-approximate (flatanpi (fltanpi 0.50))
+                      0.50
+                      1e-10)
     (test-values (flatanpi +inf.0) '(0.5))
     (test-values (flatanpi -inf.0) '(-0.5)))
   (test-group "flatanpi two argument case"

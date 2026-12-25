@@ -178,10 +178,12 @@
     ((_ expected expr error)
      (test-approximate #f expected expr error))
     ((_ name expected expr error)
-     (test-predicate name
-		     (<= (- expected (abs error))
-			 expr
-			 (+ expected (abs error)))))))
+     (let ((%expected expected)
+           (%error error))
+       (test-predicate name
+                       (<= (- %expected (abs %error))
+                           expr
+                           (+ %expected (abs %error))))))))
 
 (define-syntax test-many-approximate
   (syntax-rules ()

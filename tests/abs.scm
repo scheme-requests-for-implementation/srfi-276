@@ -8,6 +8,7 @@
     (test-values (flabs -inf.0) '(+inf.0))
     (test-values (flabs (fl- fl-greatest))
 		 `(,fl-greatest))
+    (test-values (flabs 1.0) '(1.0))
     (test-values (flabs -1.0) '(1.0))))
 
 (define (test-flabs-sign-positive)

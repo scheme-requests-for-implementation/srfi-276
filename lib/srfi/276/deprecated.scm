@@ -1,0 +1,15 @@
+(define fl-e-2 fl-e^2)
+(define fl-e-pi/4 fl-e^pi/4)
+(define fl-e-euler fl-e^euler)
+(define fl-1/log-10 fl-log10-e)
+(define fl-1/log-2 fl-log2-e)
+(define flnormalized? flnormal?)
+(define fldenormalized? flsubnormal?)
+(define fllog1+ fllog+1)
+(define fixnum->flonum flonum)
+(define real->flonum flonum)
+
+(define (flsignbit fl)
+  (if (flsign-negative? fl)
+      1
+      0))

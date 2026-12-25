@@ -15,7 +15,8 @@
 ,(import (srfi 276 with-rounding-mode))
 ,(import (srfi 276 set-rounding-mode))
 (load "../lib/srfi/276.sld")
-,(import (srfi 27) (srfi 276) (srfi 158))
+(load "../lib/srfi/276/deprecated.sld")
+,(import (srfi 27) (srfi 276) (srfi 276 deprecated) (srfi 158))
 
 (load "tests.mit-scheme.scm")
 (define skipping? #f)

@@ -7,6 +7,9 @@
     (test-values (flexp +inf.0) '(+inf.0))
     (test-values (flexp -inf.0) '(0.0))
     (test-approximate fl-e (flexp 1.0) 1e-6)
+    (test-approximate (flsquare fl-e)
+                      (flexp 2.0)
+                      1e-6)
     (test-approximate fl-1/e (flexp -1.0) 1e-6)))
 
 (define (test-flexp-1)

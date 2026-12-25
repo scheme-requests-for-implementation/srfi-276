@@ -4,6 +4,9 @@
   (test-group "flsinh"
     (test-values (flsinh 0.0) '(0.0))
     (test-values (flsinh -0.0) '(-0.0))
+    (test-approximate (flsinh 5.0)
+                      74.20321057778875
+                      1e-6)
     (test-values (flsinh +inf.0) '(+inf.0))
     (test-values (flsinh -inf.0) '(-inf.0))))
 
@@ -18,6 +21,9 @@
   (test-group "flcosh"
     (test-values (flcosh 0.0) '(1.0))
     (test-values (flcosh -0.0) '(1.0))
+    (test-approximate (flcosh 0.5)
+                      1.1276259652063807
+                      1e-6)
     (test-values (flcosh +inf.0) '(+inf.0))
     (test-values (flcosh -inf.0) '(+inf.0))))
 
@@ -32,6 +38,9 @@
   (test-group "fltanh"
     (test-values (fltanh 0.0) '(0.0))
     (test-values (fltanh -0.0) '(-0.0))
+    (test-approximate (fltanh 0.5)
+                 0.46211715726000974
+                 1e-6)
     (test-values (fltanh +inf.0) '(1.0))
     (test-values (fltanh -inf.0) '(-1.0))))
 
@@ -46,6 +55,9 @@
   (test-group "flasinh"
     (test-values (flasinh 0.0) '(0.0))
     (test-values (flasinh -0.0) '(-0.0))
+    (test-approximate (flasinh 4.0)
+                      2.0947125472611012
+                      1e-10)
     (test-values (flasinh +inf.0) '(+inf.0))
     (test-values (flasinh -inf.0) '(-inf.0))))
 
@@ -59,6 +71,9 @@
 (define (test-flacosh)
   (test-group "flacosh"
     (test-values (flacosh 1.0) '(0.0))
+    (test-approximate (flacosh 4.0)
+                      2.0634370688955608
+                      1e-10)
     (test-values (flacosh +inf.0) '(+inf.0))))
 
 (define (test-flacosh-below-one)
@@ -73,6 +88,9 @@
   (test-group "flatanh"
     (test-values (flatanh 0.0) '(0.0))
     (test-values (flatanh -0.0) '(-0.0))
+    (test-approximate (flatanh 0.3)
+                      0.30951960420311175
+                      1e-10)
     (test-values (flatanh 1.0) '(+inf.0))
     (test-values (flatanh -1.0) '(-inf.0))))
 

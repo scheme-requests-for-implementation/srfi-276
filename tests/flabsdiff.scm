@@ -7,6 +7,7 @@
         (flnan? (flabsdiff +inf.0 +inf.0))))
     (test-values (flabsdiff -inf.0 +inf.0) '(+inf.0))
     (test-values (flabsdiff -0.0 -0.0) '(0.0))
+    (test-values (flabsdiff 5.0 4.0) '(1.0))
     (test-values (flabsdiff 4.0 5.0) '(1.0))))
 
 (define (test-flabsdiff-defining-property)

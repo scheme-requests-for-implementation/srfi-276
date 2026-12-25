@@ -4,6 +4,9 @@
   (test-group "flasin"
     (test-values (flasin 0.0) '(0.0))
     (test-values (flasin -0.0) '(-0.0))
+    (test-approximate (flasin 0.3)
+                 0.3046926540153975
+                 1e-10)
     (test-assert "(flasin 1.1)"
       (true-and-raises 'invalid-operation
         (flnan? (flasin 1.1))))))
@@ -26,6 +29,9 @@
 (define (test-flacos)
   (test-group "flacos"
     (test-values (flacos 1.0) '(0.0))
+    (test-approximate (flacos 0.3)
+                 1.2661036727794992
+                 1e-10)
     (test-assert "(flacos x>1.0)"
       (true-and-raises 'invalid-operation
         (flnan? (flacos (fladjacent 1.0 +inf.0)))))))
@@ -47,6 +53,9 @@
   (test-group "flatan single argument case"
     (test-values (flatan 0.0) '(0.0))
     (test-values (flatan -0.0) '(-0.0))
+    (test-approximate (flatan 0.3)
+                 0.2914567944778671
+                 1e-10)
     (test-values (flatan +inf.0) (list fl-pi/2))
     (test-values (flatan -inf.0) (list (fl- fl-pi/2))))
   (test-group "flatan two argument case"
