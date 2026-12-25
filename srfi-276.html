@@ -3940,30 +3940,6 @@ Only the name of ⟨<var>flexception symbol</var>⟩ is significant.
 
 <h2 id="implications"><a href="#implications"></a>Implications of IEEE arithmetic for optimizers</h2>
 
-<p>
-  When an implementation advertises that it implements,
-  e.g. <code>flsqrt</code> with one rounding, then it must
-  not reorder or optimize the program if it would return
-  a different result. For example, <code>(fl/ 1.0 (flsqrt x))</code>
-  may return a different result if implemented as two operations
-  literally, versus as one inverse square root operation. Implementations
-  may offer modes that optimize mathematical
-  operations at the expense of reproducibility.
-</p>
-
-<p>
-  Some examples of optimizations that might break compliance with
-  the above paragraph are discussed in section F.9 of C23.
-</p>
-
-<p>
-  Given the same rounding mode, representation, input values, with
-  <code>ieee-754-2019</code> and <code>non-stop</code> as features,
-  any set of operations that are correctly rounded will produce the same
-  answers on one correctly conforming implementation as on another with
-  the same rounding mode, representation, input values, and features
-  implicating correct rounding.
-</p>
 
 <h2 id="examples"><a href="#examples"></a>Examples</h2>
 <p>
@@ -4135,6 +4111,28 @@ Only the name of ⟨<var>flexception symbol</var>⟩ is significant.
 <tr><td><code><a href="#fllog-gamma">fllog-gamma</a></code></td>
     <td><code>lgamma</code>, <code>signgam</code></td></tr>
 </table>
+
+<h2 id="appendix2"><a href="#appendix2"></a>Appendix 2: Implications of IEEE arithmetic for optimizers</h2>
+
+<p><em>This section is non-normative.</em></p>
+
+<p>
+  Implementations may offer modes that optimize mathematical
+  operations at the expense of reproducibility, but if they do
+  so, they cannot have <code>ieee-754-2019</code> as a feature flag.
+  Some examples of optimizations that might break compliance with
+  IEEE 754 are discussed in section F.9 of C23.
+</p>
+
+<p>
+  Given the same rounding mode, representation, input values, with
+  <code>ieee-754-2019</code> and <code>non-stop</code> as features,
+  any set of operations that are correctly rounded will produce the same
+  answers on one correctly conforming implementation as on another with
+  the same rounding mode, representation, input values, and features
+  implicating correct rounding.
+</p>
+
 
 <h2 id="bibliography"><a href="#bibliography"></a>Bibliography</h2>
 
