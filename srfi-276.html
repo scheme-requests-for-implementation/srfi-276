@@ -679,12 +679,11 @@ the added procedures</h3>
 <h2 id="library-desc"><a href="#library-desc"></a>Floating-point library</h2>
 
 <p>
-  The floating-point libraries are an extension of
-  <a href="https://srfi.schemers.org/srfi-144/">SRFI 144</a>.
-  Unlike SRFI 144, this library can be used for representations of any radix, in
-  particular 2 and 10. However, this library does not define quantization
-  or reencoding procedures for decimal numbers. This library assumes that
-  the floating point format is similar to the IEEE formats.
+  The floating-point libraries are an extension of <a
+  href="https://srfi.schemers.org/srfi-144/">SRFI 144</a>.  Unlike SRFI
+  144, this library can be used for representations of any radix, in
+  particular 2 and 10. This library assumes
+  that the floating point format is similar to the IEEE formats.
 </p>
 
 <div class="boxed">
@@ -703,6 +702,49 @@ the added procedures</h3>
   mention was somewhat unsightly.
 </p>
 </div>
+
+<div class="boxed">
+<p>
+  <span class="boxed-tag">Rationale:</span>
+This library does not define quantization
+  or reencoding procedures for decimal numbers.
+</p></div>
+
+<h3 id="conventions"><a href="#conventions"></a> Conventions</h3>
+
+<p>
+  Small text is used for comparisons of the defined procedure to equivalent
+  functions in C23 and IEEE 754.
+</p>
+
+<p>
+  Some procedures have special cases for their arguments displayed
+  in a table. These special cases are synchronized to C23 and IEEE 754.
+</p>
+
+<p>
+  The first part of the table is a call to the procedure, which bind
+  arguments when the arguments are symbols. When a literal is written in
+  the first column with ± or ∓, then the line in the table represents
+  two special cases: one that maps ± → + and ∓ → &minus;,
+  and another that maps ± → &minus; and ∓ → +. When a literal
+  <code>+nan.0</code> is written, it is meant to correspond to any NaN.
+</p>
+
+<p>
+  The second column describes further conditions on the arguments
+  bound in the first column for the special case to apply.
+</p>
+
+<p>
+  The third column lists floating-point exceptions that the case would
+  raise. These exceptions are in addition to other exceptions that it
+  could raise.
+</p>
+
+<p>
+  The fourth column describes the returned values.
+</p>
 
 <h3 id="model"><a href="#model"></a>Floating-point model</h3>
 
@@ -866,6 +908,11 @@ flonums.</p>
 </div>
 
 <p>
+  <small>C23: <code>FLT_RADIX</code> (5.2.5.3.3 &para; 31). IEEE 754: <var>b</var>.
+  </small>
+</p>
+
+<p>
   Radix of the floating point representation.
   The variable <var>b</var> is set to this value throughout this SRFI.
 </p>
@@ -874,6 +921,10 @@ flonums.</p>
 <span class="category">(srfi 276 ⟨library⟩)<br>value</span>
 <code class="signature"><a href="#fl-fast-fma">fl-fast-fl+*</a></code>
 </div>
+
+<p>
+  <small>C23: <code>FP_FAST_FMA</code> (7.2 &para; 14).</small>
+</p>
 
 <p>
   Bound to <code>#t</code> if <code>(fl+* x y z)</code> executes about
@@ -885,6 +936,10 @@ flonums.</p>
 <span class="category">(srfi 276 ⟨library⟩)<br>value</span>
 <code class="signature"><a href="#fl-precision">fl-precision</a></code>
 </div>
+
+<p>
+  <small>C23: <code>FLT_MANT_DIG</code> (5.2.5.3.3 &para; 31). IEEE 754: <var>p</var>.</small>
+</p>
 
 <p>
   Length of the significand of the floating point representation.
@@ -905,6 +960,10 @@ flonums.</p>
 </div>
 
 <p>
+  <small>C23: <code>FLT_MAX_EXP</code> (5.2.5.3.3 &para; 31). IEEE 754: <var>emax</var>.</small>
+</p>
+
+<p>
   The maximum exponent a normalized floating point number can have,
   represented as an exact integer.
 </p>
@@ -913,6 +972,13 @@ flonums.</p>
 <span class="category">(srfi 276 ⟨library⟩)<br>value</span>
 <code class="signature"><a href="#fl-minimum-normalized-exponent">fl-minimum-normalized-exponent</a></code>
 </div>
+
+<p>
+  <small>
+    C23: <code>FLT_MIN_EXP</code> (5.2.5.3.3 &para; 31).
+    IEEE 754: <var>emin</var>.
+  </small>
+</p>
 
 <p>
   The minimum exponent a normalized floating point number can have, represented as an exact integer.</p>
@@ -933,6 +999,12 @@ flonums.</p>
 </div>
 
 <p>
+  <small>
+    C23: <code>FLT_MAX</code> (5.2.5.3.3 &para; 32).
+  </small>
+</p>
+
+<p>
   The largest normalized floating point number.
 </p>
 
@@ -940,6 +1012,12 @@ flonums.</p>
 <span class="category">(srfi 276 ⟨library⟩)<br>value</span>
 <code class="signature"><a href="#fl-least">fl-least</a></code>
 </div>
+
+<p>
+  <small>
+    C23: <code>FLT_TRUE_MIN</code> (5.2.5.3.3 &para; 33).
+  </small>
+</p>
 
 <p>
   The smallest positive floating point number. This number might not
@@ -950,6 +1028,11 @@ flonums.</p>
 <span class="category">(srfi 276 ⟨library⟩)<br>value</span>
 <code class="signature"><a href="#fl-least-normal">fl-least-normal</a></code>
 </div>
+<p>
+  <small>
+    C23: <code>FLT_MIN</code> (5.2.5.3.3 &para; 33).
+  </small>
+</p>
 
 <p>
   The smallest positive normal floating point number.
@@ -961,9 +1044,15 @@ flonums.</p>
 </div>
 
 <p>
+  <small>
+    <code>FLT_EPSILON</code> (5.2.5.3.3 &para; 33).
+  </small>
+</p>
+
+<p>
   The difference between 1.0 and the least normalized value greater than
   1.0 that is representable in this type. This is defined as
-  <code>(fl- (fladjacent 1.0 +inf.0) 1.0)</code>.
+  <code>(<a href="#flminus">fl-</a> (<a href="#fladjacent">fladjacent</a> 1.0 +inf.0) 1.0)</code>.
 </p>
 
 <div class="boxed">
@@ -977,6 +1066,11 @@ flonums.</p>
 <span class="category">(srfi 276 ⟨library⟩)<br>value</span>
 <code class="signature"><a href="#fl-byte-width" id="fl-byte-width">fl-byte-width</a></code>
 </div>
+
+<p>
+  <small> C23: <code>sizeof float</code>.</small>
+</p>
+
 <p>Size of the flonum in bytes as an exact integer. For the binary64 representation, this
    is 8.</p>
 
@@ -1060,6 +1154,11 @@ flonums.</p>
 <span class="category">(srfi 276 ⟨library⟩)<br>procedure</span>
 <code class="signature">(<a href="#fladjacent">fladjacent</a> <var>fl</var><sub>1</sub> <var>fl</var><sub>2</sub>)</code>
 </div>
+
+<p>
+  <small>C23: <code>nextafter</code> (7.12.11.3). IEEE 764: nextUp, nextDown.</small>
+</p>
+
 <p>
   If <var>fl</var><sub>1</sub> = <var>fl</var><sub>2</sub>, returns
   <var>fl</var><sub>2</sub>. If any argument is NaN, return a NaN.
@@ -1082,13 +1181,16 @@ flonums.</p>
 </div>
 
 <p>
+  <small>C23: <code>copysign</code>  (7.12.11.1).</small>
+</p>
+
+<p>
   Return a number with the magnitude of <var>fl</var><sub>1</sub> and
   the sign of <var>fl</var><sub>2</sub>.
 </p>
 
 <p>
-  Even when <var>fl<sub>1</sub></var> is a signaling NaN, this procedure
-  does not signal invalidOperation.
+  This procedure never signals a floating-point exception.
 </p>
 
 <pre
@@ -1100,6 +1202,10 @@ flonums.</p>
 <span class="category">(srfi 276 ⟨library⟩)<br>procedure</span>
 <code class="signature">(<a href="#make-flonum">make-flonum</a> <var>fl</var> <var>n</var>)</code>
 </div>
+
+<p>
+  <small>C23: <code>scalbn</code> (7.12.7.19). IEEE 754: scaleB.</small>
+</p>
 
 <p>
   Return <var>fl</var>×<var>b</var><sup><var>n</var></sup> correctly rounded.
@@ -1127,10 +1233,13 @@ flonums.</p>
 <span class="category">(srfi 276 ⟨library⟩)<br>procedure</span>
 <code class="signature">(<a href="#flinteger-fraction">flinteger-fraction</a> <var>fl</var>)</code>
 </div>
+
+<p><small>C23: <code>modf</code> (7.12.6.18).</small></p>
+
 <p>
   Returns two values, the integral part of <var>fl</var> as a flonum
   and the fractional part of <var>fl</var> as a flonum. The returned
-  fractional part, when not NaN, has the same sign as <var>fl</var>.
+  values, when not NaN, have the same sign as <var>fl</var>.
 </p>
 
 <table>
@@ -1155,6 +1264,8 @@ flonums.</p>
 <span class="category">(srfi 276 ⟨library⟩)<br>procedure</span>
 <code class="signature">(<a href="#flexponent">flexponent</a> <var>fl</var>)</code>
 </div>
+
+<p><small>C23: <code>logb</code> (7.12.6.17). IEEE 754: logB.</small></p>
 
 <p>
   Returns
@@ -1188,25 +1299,25 @@ flonums.</p>
 <span class="category">(srfi 276 ⟨library⟩)<br>procedure</span>
 <code class="signature">(<a href="#flnormalized-fraction-exponent">flnormalized-fraction-exponent</a> <var>fl</var>)</code>
 </div>
+<p>C23: <small><code>frexp</code> (7.12.6.7).</small></p>
 <p>
-  Returns two values, a correctly signed fraction <var>y</var> whose
-  absolute value is in [1/<var>b</var>,1), and an exact integer exponent
-  <var>e</var> such that <var>fl</var> = <var>y</var>×<var>b</var><sup><var>e</var></sup>.
+  Returns two values, a flonum and an exact integer. When <var>fl</var>
+  is not one of the special cases, the two values are a correctly signed
+  fraction <var>y</var> whose absolute value is in [1/<var>b</var>,1),
+  and an exact integer exponent <var>e</var> such that <var>fl</var>
+  = <var>y</var>×<var>b</var><sup><var>e</var></sup>.
 </p>
 
 <table>
-<tr><th>Operation</th><th>Side conditions</th><th>Exceptions</th><th>Return</th></tr>
+<tr><th>Operation</th><th>Side conditions</th><th>Return</th></tr>
 <tr><td><code>(flnormalized-fraction-exponent ±0.0)</code></td>
     <td></td>
-    <td></td>
-    <td><code>±inf.0</code>, 0</td></tr>
+    <td><code>±0.0</code>, 0</td></tr>
 <tr><td><code>(flnormalized-fraction-exponent ±inf.0)</code></td>
-    <td></td>
     <td></td>
     <td><code>±inf.0</code>, unspecified integer</td></tr>
 <tr><td><code>(flnormalized-fraction-exponent <var>x</var>)</code></td>
     <td><var>x</var> NaN</td>
-    <td></td>
     <td>NaN, unspecified integer</td></tr>
 </table>
 
@@ -1229,6 +1340,13 @@ flonums.</p>
 <span class="category">(srfi 276 ⟨library⟩)<br>value</span>
 <code class="signature"><a href="#fl-integer-exponent-nan">fl-integer-exponent-nan</a></code>
 </div>
+
+<p>
+  <small>C23: <code>ilogb</code> (7.12.6.8), <code>FP_ILOGB0</code>
+  (7.12 &para; 18), <code>FP_ILOGBNAN</code> (7.12 &para; 18).
+  IEEE 754: logB.
+  </small>
+</p>
 
 <p>
   Returns the same as <a href="#flexponent"><code>flexponent</code></a>
@@ -1261,12 +1379,15 @@ flonums.</p>
 
 <div class="feature" id="flsign-negativep">
 <span class="category">(srfi 276 ⟨library⟩)<br>procedure</span>
-<code class="signature">(<a href="#flsign-negativep">flsign-negative?</a> <var>fl</var>)</code>
+<code class="signature">(<a href="#flsign-negativep">flsign-negative?</a> <var>fl</var>)</code><br>
+<code class="signature">(<a href="#flsign-positivep">flsign-positive?</a> <var>fl</var>)</code>
 </div>
 
-<p>Returns true if the sign of <var>fl</var> is negative, and false
-   otherwise. Signed zero has a negative sign even though it is not
-   negative (in the sense of <code><a href="#flnegativep">flnegative?</a></code>).
+<p><small>C23: <code>signbit</code> (7.12.3.7). IEEE 754: isSignMinus.</small></p>
+
+<p>Returns true if the sign of <var>fl</var> is negative/positive,
+and false
+   otherwise. Negative zero has a negative sign.
 </p>
 
 <div class="boxed">
@@ -1275,15 +1396,9 @@ flonums.</p>
   for a negative sign and 0 otherwise.
 </div>
 
-<div class="feature" id="flsign-positivep">
-<span class="category">(srfi 276 ⟨library⟩)<br>procedure</span>
-<code class="signature">(<a href="#flsign-positivep">flsign-positive?</a> <var>fl</var>)</code>
-</div>
-
-<p>Returns true if the sign of <var>fl</var> is positive, and false
-   otherwise. This procedure is the opposite of
-   <a href="#flsign-negativep"><code>flsign-negative?</code></a>.
-</p>
+<pre><code
+>(flsign-negative? -0.0) ⇒ #t
+(flsign-negative? 0.0)  ⇒ #f</code></pre>
 
 <h3 id="predicates"><a href="#predicates"></a>Predicates</h3>
 
@@ -1316,6 +1431,8 @@ flonums.</p>
 <code class="signature">(<a href="#flonum-comp">fl&gt;=?</a> <var>fl</var> …)</code><br>
 </div>
 
+<p><small>C23: <code>=</code>, <code>&lt;</code>, <code>&lt;=</code>, etc. (F.9.4). IEEE 754: compareQuietEqual, compareSignalingGreater, compareSignalingGreaterEqual, etc.</small></p>
+
 <p>
   These procedures return <code>#t</code> if their arguments are
   (respectively): equal, monotonically increasing, monotonically
@@ -1335,8 +1452,9 @@ flonums.</p>
 </p>
 
 <p>
-  When all operations except <code>fl=?</code> are passed a quiet NaN,
-  the procedures raise the invalidOperation floating-point exception.
+  When any of the above procedures except <code>fl=?</code> are passed
+  a quiet NaN, the procedures raise the invalidOperation floating-point
+  exception.
 </p>
 
 <p>
@@ -1358,6 +1476,10 @@ flonums.</p>
 <code class="signature">(<a href="#flonum-total-comp">fltotal&lt;=?</a> <var>fl</var> …)</code><br>
 <code class="signature">(<a href="#flonum-total-comp">fltotal&gt;=?</a> <var>fl</var> …)</code><br>
 </div>
+
+<p>
+  <small>C23: <code>totalorder</code> (F.10.12.2). IEEE 754: totalOrder.</small>
+</p>
 
 <p>
   Imposes an ordering on flonums consistent with IEEE 754 total
@@ -1424,23 +1546,19 @@ flonums.</p>
 
 <div class="feature" id="flunorderedp">
 <span class="category">(srfi 276 ⟨library⟩)<br>procedure</span>
-<code class="signature">(<a href="#flunorderedp">flunordered?</a> <var>fl</var><sub>1</sub> <var>fl</var><sub>2</sub>)</code>
-</div>
-
-<p>
-  This procedure returns <code>#t</code> if one of its arguments is
-  a NaN, and <code>#f</code> otherwise.
-</p>
-
-<div class="feature" id="florderedp">
-<span class="category">(srfi 276 ⟨library⟩)<br>procedure</span>
+<code class="signature">(<a href="#flunorderedp">flunordered?</a> <var>fl</var><sub>1</sub> <var>fl</var><sub>2</sub>)</code><br>
 <code class="signature">(<a href="#florderedp">flordered?</a> <var>fl</var><sub>1</sub> <var>fl</var><sub>2</sub>)</code>
 </div>
 
 <p>
-  This procedure returns <code>#t</code> if neither argument is NaN,
-   and <code>#f</code> otherwise. This procedure is the inverse of
-   <a href="#flunorderedp"><code>flunordered?</code></a>.
+  <small>C23: <code>isunordered</code> (7.12.17.6).
+         IEEE 754: compareQuietUnordered.</small>
+</p>
+
+<p>
+  <code>flunordered?</code> returns <code>#t</code> if one of its arguments
+  is a NaN, and <code>#f</code> otherwise.  <code>flordered?</code>
+  is the logical inverse of <code>flunordered?</code>.
 </p>
 
 <div class="feature" id="flintegerp">
@@ -1452,6 +1570,11 @@ flonums.</p>
 <code class="signature">(<a id="floddp" href="#floddp">flodd?</a> <var>ifl</var>)</code><br>
 <code class="signature">(<a id="flevenp" href="#flevenp">fleven?</a> <var>ifl</var>)</code><br>
 </div>
+
+<p>
+  <small>C23: <code>iszero</code> (7.12.3.10). IEEE 754: isZero.</small>
+</p>
+
 <p>
   These procedures act like their corresponding generic versions
   in the <span class="report-name">R<sup>7</sup>RS</span>, but
@@ -1468,6 +1591,10 @@ flonums.</p>
 </div>
 
 <p>
+  <small>C23: <code>isfinite</code> (7.12.3.3). IEEE 754: isFinite.</small>
+</p>
+
+<p>
   Returns <code>#t</code> if <var>fl</var> has a finite value: that is,
   if it is not infinite or NaN,
   and <code>#f</code> otherwise.
@@ -1477,6 +1604,9 @@ flonums.</p>
 <span class="category">(srfi 276 ⟨library⟩)<br>procedure</span>
 <code class="signature">(<a href="#flinfinitep">flinfinite?</a> <var>fl</var>)</code>
 </div>
+<p>
+  <small>C23: <code>isinfinite</code> (7.12.3.4). IEEE 754: isInfinite.</small>
+</p>
 
 <p>
   Returns <code>#t</code> if <var>fl</var> is infinite,
@@ -1489,6 +1619,10 @@ flonums.</p>
 </div>
 
 <p>
+  <small>C23: <code>isnan</code> (7.12.3.5). IEEE 754: isNaN.</small>
+</p>
+
+<p>
   Returns <code>#t</code> if <var>fl</var> is a NaN,
   and <code>#f</code> otherwise.
 </p>
@@ -1497,6 +1631,10 @@ flonums.</p>
 <span class="category">(srfi 276 ⟨library⟩)<br>procedure</span>
 <code class="signature">(<a href="#flnormalp">flnormal?</a> <var>fl</var>)</code>
 </div>
+
+<p>
+  <small>C23: <code>isnormal</code> (7.12.3.6). IEEE 754: isNormal.</small>
+</p>
 
 <p>
   Returns <code>#t</code> if <var>fl</var> is a normalized number: that
@@ -1517,6 +1655,16 @@ flonums.</p>
 <code class="signature">(<a href="#flsubnormalp">flsubnormal?</a> <var>fl</var>)</code>
 </div>
 
+<p>
+  <small>C23: <code>issubnormal</code> (7.12.3.9). IEEE 754: isSubnormal.</small>
+</p>
+
+
+<p>
+  Returns <code>#t</code> if <var>fl</var> is a subnormal number, and
+  <code>#f</code> otherwise.
+</p>
+
 <div class="boxed">
 <p>
   <span class="boxed-tag">Note:</span>
@@ -1525,24 +1673,32 @@ flonums.</p>
 </p>
 </div>
 
-<p>
-  Returns <code>#t</code> if <var>fl</var> is a subnormal number, and
-  <code>#f</code> otherwise.
-</p>
-
 <h3 id="arithmetic"><a href="#arithmetic"></a>Arithmetic</h3>
 
 <div class="feature">
 <span class="category">(srfi 276 ⟨library⟩)<br>procedure</span>
 <code class="signature">(<a href="#flmax" id="flmax">flmax</a> <var>fl</var> …)</code><br>
-<code class="signature">(<a href="#flmax-abs" id="flmax-abs">flmax-abs</a> <var>fl</var> …)</code><br>
-<code class="signature">(<a href="#flmax-filter-nans" id="flmax-filter-nans">flmax-filter-nans</a> <var>fl</var> …)</code><br>
-<code class="signature">(<a href="#flmax-abs-filter-nans" id="flmax-abs-filter-nans">flmax-abs-filter-nans</a> <var>fl</var> …)</code><br>
 <code class="signature">(<a href="#flmin" id="flmin">flmin</a> <var>fl</var> …)</code><br>
+<code class="signature">(<a href="#flmax-abs" id="flmax-abs">flmax-abs</a> <var>fl</var> …)</code><br>
 <code class="signature">(<a href="#flmin-abs" id="flmin-abs">flmin-abs</a> <var>fl</var> …)</code><br>
+<code class="signature">(<a href="#flmax-filter-nans" id="flmax-filter-nans">flmax-filter-nans</a> <var>fl</var> …)</code><br>
 <code class="signature">(<a href="#flmin-filter-nans" id="flmin-filter-nans">flmin-filter-nans</a> <var>fl</var> …)</code><br>
+<code class="signature">(<a href="#flmax-abs-filter-nans" id="flmax-abs-filter-nans">flmax-abs-filter-nans</a> <var>fl</var> …)</code><br>
 <code class="signature">(<a href="#flmin-abs-filter-nans" id="flmin-abs-filter-nans">flmin-abs-filter-nans</a> <var>fl</var> …)</code>
 </div>
+
+<ul>
+  <li><small>C23: <code>fmaximum</code>, <code>fminimum</code>
+        (7.12.12.4). IEEE 754: maximum, minimum.</small>
+  <li><small>C23:
+        <code>fmaximum_mag</code>, <code>fminimum_mag</code>
+        (7.12.2.8). IEEE 754: maximumMagnitude, minimumMagnitude.</small>
+  <li><small>C23: <code>fmaximum_num</code>, <code>fminimum_num</code>
+        (7.12.12.5). IEEE 754: maximumNumber, minimumNumber.</small>
+  <li><small>C23: <code>fmaximum_num_mag</code>, <code>fminimum_num_mag</code>
+        (7.12.12.7). IEEE 754: maximumMagnitudeNumber,
+        minimumMagnitudeNumber.</small>
+</ul>
 
 <p>
   Returns the maximum/minimum value of the argument of the list of arguments.
@@ -1566,7 +1722,8 @@ flonums.</p>
 <p>
   If the procedure has <code>filter-nans</code> in its name, then any
   NaN arguments in the input are ignored, unless the input are all NaNs,
-  in which case a NaN is returned. If the procedure doesn't have that, then
+  in which case a NaN is returned. If the procedure does not have
+  <code>filter-nans</code> in its name, then
   the procedure will return a NaN when any argument is a NaN.
 </p>
 
@@ -1583,36 +1740,33 @@ flonums.</p>
   <code>flmax</code>/<code>flmin</code>, while the
   <code>flmax-filter-nans</code>/<code>flmin-filter-nans</code>procedure
   corresponds to the <code>flmax</code>/<code>flmin</code> procedure in
-  SRFI 144.
+  SRFI 144. However, the SRFI 144 procedures correspond to C23’s
+  <code>fmax</code> and <code>fmin</code>, which leave the ordering of
+  signed zero unspecified.
 </div>
+
+<pre><code
+>(flmax 1.0 2.0 3.0) ⇒ 3.0
+(flmax 1.0 +nan.0 3.0) ⇒ +nan.0
+(flmax-filter-nans 1.0 +nan.0 3.0) ⇒ 3.0
+(flmax-abs 1.0 2.0 -3.0) ⇒ -3.0
+(flmax-abs -3.0 3.0) ⇒ 3.0</code></pre>
 
 <div class="feature">
 <span class="category">(srfi 276 ⟨library⟩)<br>procedure</span>
 <code class="signature">(<a href="#flplus" id="flplus">fl+</a> <var>fl</var> …)</code><br>
 </div>
 
-<p>
-  Return the sum of the arguments. If no arguments are given,
-  positive zero is returned. If one argument is given, that
-  argument is returned. The following special cases apply:
-</p>
-
-<ol>
-<li>If any argument is a NaN, NaN is returned.</li>
-<li>Infinity added to a finite number returns that infinity.</li>
-<li>Two infinities of the same sign return an infinity of the same sign.</li>
-<li>Two infinities of opposite signs return a NaN and raise the
-    invalidOperation exception.</li>
-<li>Let <var>fl</var> be a zero. Then <code>(fl+ <var>fl</var> <var>fl</var>)</code>
-    returns <var>fl</var>.</li>
-<li>Let <var>fl<sub>1</sub></var> and <var>fl<sub>2</sub></var> be
-    numbers with opposite signs that sum exactly to zero. Then the
-    returned zero is negative in roundTowardsNegative mode, and positive
-    in all other rounding modes.</li>
-</ol>
+<p><small>
+  C23: <code>+</code> (6.5.7). IEEE 754: addition.
+</small></p>
 
 <p>
-  This procedure associates to the left.
+  Return the sum of the arguments.  This procedure associates to the
+  left. A two-argument invocation of the procedure is commutative.
+  When given two arguments, this procedure always returns the correctly
+  rounded value. When given more than two arguments, the function
+  associates to the left.
 </p>
 
 <p>
@@ -1626,16 +1780,63 @@ flonums.</p>
 <code class="example-code">(fl+ -0.0 -0.0) ⇒ -0.0</code>
 </pre>
 
-<p>
-  When given two arguments, this procedure always returns the correctly
-  rounded value. When given more than two arguments, the function associates
-  to the left.
-</p>
+
+<table>
+<tr><th>Operation</th><th>Side conditions</th><th>Exceptions</th><th>Return</th></tr>
+<tr><td><code>(fl+)</code></td>
+    <td></td>
+    <td></td>
+    <td><code>+0.0</code></td>
+</tr>
+<tr><td><code>(fl+ <var>x</var>)</code></td>
+    <td></td>
+    <td></td>
+    <td><var>x</var></td>
+</tr>
+<tr><td><code>(fl+ <var>x</var> +nan.0)</code></td>
+    <td></td>
+    <td></td>
+    <td>NaN</td>
+</tr>
+<tr><td><code>(fl+ <var>x</var> ±inf.0)</code></td>
+    <td><var>x</var> finite</td>
+    <td></td>
+    <td><code>±inf.0</code></td></tr>
+<tr><td><code>(fl+ ±inf.0 ±inf.0)</code></td>
+    <td></td>
+    <td></td>
+    <td><code>±inf.0</code></td>
+</tr>
+<tr><td><code>(fl+ ±inf.0 ∓inf.0)</code></td>
+    <td></td>
+    <td>invalidOperation</td>
+    <td>NaN</td>
+</tr>
+<tr><td><code>(fl+ <var>x</var> <var>x</var>)</code></td>
+    <td><var>x</var> is zero</td>
+    <td></td>
+    <td><var>x</var></td>
+</tr>
+<tr><td><code>(fl+ <var>x</var> <var>y</var>)</code></td>
+    <td><var>x</var> + <var>y</var> = 0, exactly<br>
+        rounding mode is roundTowardsNegative</td>
+    <td></td>
+    <td><code>-0.0</code></td>
+</tr>
+<tr><td><code>(fl+ <var>x</var> <var>y</var>)</code></td>
+    <td><var>x</var> + <var>y</var> = 0, exactly</td>
+    <td></td>
+    <td><code>+0.0</code></td>
+</tr>
+</table>
 
 <div class="feature">
 <span class="category">(srfi 276 ⟨library⟩)<br>procedure</span>
 <code class="signature">(<a href="#flminus" id="flminus">fl-</a> <var>fl<sub>1</sub></var> <var>fl<sub>2</sub></var> …)</code><br>
 </div>
+<p><small>
+  C23: <code>-</code> (6.5.7). IEEE 754: subtraction, negate.
+</small></p>
 
 <p>
   When one argument is given, the value is returned with the sign bit
@@ -1655,58 +1856,68 @@ flonums.</p>
 <code class="signature">(<a href="#fltimes" id="fltimes">fl*</a> <var>fl</var> …)</code><br>
 </div>
 
+<p><small>
+  C23: <code>*</code> (6.5.6). IEEE 754: multiplication.
+</small></p>
+
 <p>
-  When given no arguments, returns positive 1.0. When given one argument,
-  returns that argument.
+  Return the product of the arguments. This procedure associates to the
+  left. A two-argument invocation of the procedure is commutative.
+  When given two arguments, this procedure always returns the correctly
+  rounded value. When given more than two arguments, the function
+  associates to the left.
 </p>
 
 <p>When given more than one argument, computes the product of the arguments.
    When no argument is NaN and no operation returns a NaN, the returned
-   sign is the exclusive OR of the sign bits of each argument. The
-   following special cases apply:
+   sign is the exclusive OR of the sign bits of each argument.
 </p>
 
-<ol>
-<li>If any argument is a NaN, NaN is returned.</li>
-<li>Infinity times a nonzero, non-NaN number returns an infinity.</li>
-<li>Infinity times a zero returns a NaN and raises the invalidOperation
-    exception. </li>
-</ol>
-
-<p>
-  When given two arguments, this procedure always returns the correctly
-  rounded value. When given more than two arguments, the function associates
-  to the left.
-</p>
+<table>
+<tr><th>Operation</th><th>Side conditions</th><th>Exceptions</th><th>Return</th></tr>
+<tr><td><code>(fl*)</code></td>
+    <td></td>
+    <td></td>
+    <td><code>1.0</code></td>
+</tr>
+<tr><td><code>(fl* <var>x</var>)</code></td>
+    <td></td>
+    <td></td>
+    <td><var>x</var></td>
+</tr>
+<tr><td><code>(fl* <var>x</var> +nan.0)</code></td>
+    <td></td>
+    <td></td>
+    <td>NaN</td>
+</tr>
+<tr><td><code>(fl* <var>x</var> ±inf.0)</code></td>
+    <td><var>x</var> positive</td>
+    <td></td>
+    <td><code>±inf.0</code></td></tr>
+<tr><td><code>(fl* <var>x</var> ±inf.0)</code></td>
+    <td><var>x</var> negative</td>
+    <td></td>
+    <td><code>∓inf.0</code></td></tr>
+<tr><td><code>(fl* <var>x</var> ±inf.0)</code></td>
+    <td><var>x</var> zero</td>
+    <td>invalidOperation</td>
+    <td>NaN</td></tr>
+</table>
 
 <div class="feature">
 <span class="category">(srfi 276 ⟨library⟩)<br>procedure</span>
 <code class="signature">(<a href="#fldivide" id="fldivide">fl/</a> <var>fl<sub>1</sub></var> <var>fl<sub>2</sub></var> …)</code><br>
 </div>
+<p><small>
+  C23: <code>/</code> (6.5.6). IEEE 754: division.
+</small></p>
 
 <p>
   When given one argument, computes the reciprocal of the given argument.
-  The reciprocal of infinity is the appropriately signed zero, and the
-  reciprocal of zero is the appropriately signed infinity.
-</p>
-
-<p>
   When given more than one argument, divides the first argument by the
   rest. The returned sign, when the number is not NaN, is the exclusive
-  OR of the signs of the input arguments. The following special cases apply:
+  OR of the signs of the input arguments.
 </p>
-
-<ol>
-<li>If any argument is a NaN, NaN is returned.</li>
-<li>Infinity divided by a finite number returns an infinity with the
-    appropriate sign.</li>
-<li>A finite number divided by zero will return an appropriately signed
-    infinity and raises the divideByZero exception.</li>
-<li>Zero divided by zero returns a NaN and signals the invalidOperation
-exception.</li>
-<li>Infinity divided by infinity returns a NaN and signals the
-invalidOperation exception.</li>
-</ol>
 
 <p>
   When given one or two arguments, the correctly rounded value is
@@ -1714,10 +1925,50 @@ invalidOperation exception.</li>
   to the left.
 </p>
 
+<table>
+<tr><th>Operation</th><th>Side conditions</th><th>Exceptions</th><th>Return</th></tr>
+<tr><td><code>(fl/ ±0.0)</code></td>
+    <td></td>
+    <td></td>
+    <td><code>±inf.0</code></td>
+</tr>
+<tr><td><code>(fl/ +nan.0)</code></td>
+    <td></td>
+    <td></td>
+    <td>NaN</td></tr>
+<tr><td><code>(fl/ <var>x</var> +nan.0)</code></td>
+    <td></td>
+    <td></td>
+    <td>NaN</td></tr>
+<tr><td><code>(fl/ ±inf.0 <var>x</var>)</code></td>
+    <td><var>x</var> finite, positive sign</td>
+    <td></td>
+    <td><code>±inf.0</code></td></tr>
+<tr><td><code>(fl/ ±inf.0 <var>x</var>)</code></td>
+    <td><var>x</var> finite, negative sign</td>
+    <td></td>
+    <td><code>∓inf.0</code></td></tr>
+<tr><td><code>(fl/ <var>x</var> ±0.0)</code></td>
+    <td><var>x</var> finite</td>
+    <td>divideByZero</td>
+    <td><code>±inf.0</code></td></tr>
+<tr><td><code>(fl/ <var>x</var> <var>y</var>)</td>
+    <td><var>x</var> zero, <var>y</var> zero</td>
+    <td>invalidOperation</td>
+    <td>NaN</td>
+<tr><td><code>(fl/ <var>x</var> <var>y</var>)</td>
+    <td><var>x</var> infinite, <var>y</var> infinite</td>
+    <td>invalidOperation</td>
+    <td>NaN</td>
+</table>
 <div class="feature">
 <span class="category">(srfi 276 ⟨library⟩)<br>procedure</span>
 <code class="signature">(<a href="#flfma" id="flfma">fl+*</a> <var>fl<sub>1</sub></var> <var>fl<sub>2</sub></var> <var>fl<sub>3</sub></var>)</code><br>
 </div>
+
+<p><small>
+  C23: <code>fma</code> (7.12.13.1). IEEE 754: fusedMultiplyAdd.
+</small></p>
 
 <p>
   Return <var>fl<sub>1</sub></var>&times;<var>fl<sub>2</sub></var>+<var>fl<sub>3</sub></var>
@@ -1740,6 +1991,9 @@ invalidOperation exception.</li>
 <span class="category">(srfi 276 ⟨library⟩)<br>procedure</span>
 <code class="signature">(<a href="#flabs" id="flabs">flabs</a> <var>fl</var>)</code><br>
 </div>
+<p><small>
+  C23: <code>fabs</code> (7.12.7.3). IEEE 754: abs.
+</small></p>
 
 <p>
   Returns the absolute value of <var>fl</var>.
@@ -1762,6 +2016,10 @@ invalidOperation exception.</li>
 <span class="category">(srfi 276 ⟨library⟩)<br>procedure</span>
 <code class="signature">(<a href="#flposdiff" id="flposdiff">flposdiff</a> <var>fl<sub>1</sub></var> <var>fl<sub>2</sub></var>)</code><br>
 </div>
+
+<p><small>
+  C23: <code>fdim</code> (7.12.12.1).
+</small></p>
 
 <p>
   Let <var>x</var> = <var>fl<sub>1</sub></var> &minus; <var>fl<sub>2</sub></var>.
@@ -1787,16 +2045,36 @@ invalidOperation exception.</li>
 <p>
   Returns the numerator/denominator of <var>fl</var> as integer flonums.
   The numerator and denominator must represent <var>fl</var> in
-  lowest terms, although any pair of numbers that when divided yield
+  lowest terms and the denominator is always positive. Otherwise,
+  any pair of numbers that when divided yield
   <var>fl</var> to the closest approximation in the current rounding
-  mode is acceptable, subject to the constraints below.
+  mode is acceptable.
 </p>
 
-<p>
-  The denominator is always positive. The numerator of an infinite flonum
-  is itself. The denominator of an infinite or zero flonum is 1.0. The
-  numerator and denominator of a NaN is a NaN.
-</p>
+<table>
+<tr><th>Operation</th><th>Side conditions</th><th>Exceptions</th><th>Return</th></tr>
+<tr><td><code>(flnumerator ±inf.0)</code></td>
+    <td></td>
+    <td></td>
+    <td><code>±inf.0</code></td>
+</tr>
+<tr><td><code>(fldenominator ±0.0)</code></td>
+    <td></td>
+    <td></td>
+    <td><code>1.0</code></td></tr>
+<tr><td><code>(fldenominator ±inf.0)</code></td>
+    <td></td>
+    <td></td>
+    <td><code>1.0</code></td></tr>
+<tr><td><code>(flnumerator +nan.0)</code></td>
+    <td></td>
+    <td></td>
+    <td>NaN</td></tr>
+<tr><td><code>(fldenominator +nan.0)</code></td>
+    <td></td>
+    <td></td>
+    <td>NaN</td></tr>
+</table>
 
 <h3 id="integer-rounding"><a href="#integer-rounding"></a>Integer rounding</h3>
 <div class="feature">
@@ -1807,6 +2085,14 @@ invalidOperation exception.</li>
 <code class="signature">(<a href="#flround" id="flround">flround</a> <var>fl</var>)</code><br>
 <code class="signature">(<a href="#flround-away" id="flround-away">flround-away</a> <var>fl</var>)</code><br>
 </div>
+
+<ul>
+  <li><small>C23: <code>floor</code> (7.12.9.2). IEEE 754: roundToIntegralTowardNegative.</small>
+  <li><small>C23: <code>ceiling</code> (7.12.9.1). IEEE 754: roundToIntegralTowardPositive.</small>
+  <li><small>C23: <code>trunc</code> (7.12.9.9). IEEE 754: roundToIntegralTowardZero.</small>
+  <li><small>C23: <code>roundeven</code> (7.12.9.8). IEEE 754: roundToIntegralTiesToEven.</small>
+  <li><small>C23: <code>round</code> (7.12.9.6). IEEE 754: roundToIntegralTiesToAway.</small>
+</ul>
 
 <p>
   These procedures find an integer near <var>fl</var>.
@@ -1898,6 +2184,10 @@ invalidOperation exception.</li>
 <code class="signature">(<a href="#flremquo" id="flremquo">flremquo</a> <var>fl<sub>1</sub></var> <var>fl<sub>2</sub></var>)</code><br>
 </div>
 
+<p><small>
+  C23: <code>remquo</code> (7.12.10.3).
+</small></p>
+
 <p>
   Let <var>q</var> = roundtoeven(<var>fl<sub>1</sub></var>/<var>fl<sub>2</sub></var>) and let <var>r</var> be a flonum such that
   <var>fl<sub>1</sub></var> = <var>q</var><var>fl<sub>2</sub></var> + <var>r</var>.
@@ -1921,6 +2211,10 @@ invalidOperation exception.</li>
 <code class="signature">(<a href="#flround-remainder" id="flround-remainder">flround-remainder</a> <var>fl<sub>1</sub></var> <var>fl<sub>2</sub></var>)</code><br>
 </div>
 
+<p><small>
+  C23: <code>remainder</code> (7.12.10.2). IEEE 754: remainder.
+</small></p>
+
 <p>
   Let <var>q</var> = roundtoeven(<var>fl<sub>1</sub></var>/<var>fl<sub>2</sub></var>) and let <var>r</var> be a flonum such that
   <var>fl<sub>1</sub></var> = <var>q</var><var>fl<sub>2</sub></var> + <var>r</var>.
@@ -1939,6 +2233,10 @@ invalidOperation exception.</li>
 <code class="signature">(<a href="#flexp10" id="flexp10">flexp10</a> <var>fl</var>)</code><br>
 </div>
 
+<p><small>
+  C23: <code>exp</code> (7.12.6.1), <code>exp2</code> (7.12.6.4), <code>exp10</code> (7.12.6.2). IEEE 754: exp, exp2, exp10.
+</small></p>
+
 <p>
   Returns <var>a</var><sup><var>fl</var></sup>, where
   <var>a</var> is respectively the mathematical constant <var>e</var>, 2, or 10.
@@ -1952,8 +2250,8 @@ invalidOperation exception.</li>
 <table>
 <tr><th>Operation</th><th>Side conditions</th><th>Exceptions</th><th>Return</th></tr>
 <tr><td><code>(E +inf.0)</code></td><td></td><td></td><td><code>+inf.0</code></td></tr>
-<tr><td><code>(E -inf.0)</code></td><td></td><td></td><td><code>0</code></td></tr>
-<tr><td><code>(E ±0.0)</code></td><td></td><td></td><td><code>1</code></td></tr>
+<tr><td><code>(E -inf.0)</code></td><td></td><td></td><td><code>+0.0</code></td></tr>
+<tr><td><code>(E ±0.0)</code></td><td></td><td></td><td><code>1.0</code></td></tr>
 </table>
 
 <div class="feature">
@@ -1962,6 +2260,9 @@ invalidOperation exception.</li>
 <code class="signature">(<a href="#flexp2m1" id="flexp2m1">flexp2-1</a> <var>fl</var>)</code><br>
 <code class="signature">(<a href="#flexp10m1" id="flexp10m1">flexp10-1</a> <var>fl</var>)</code><br>
 </div>
+<p><small>
+  C23: <code>expm1</code> (7.12.6.6), <code>exp2m1</code> (7.12.6.5), <code>exp10m1</code> (7.12.6.3). IEEE 754: expm1, exp2m1, exp10m1.
+</small></p>
 
 <p>
   Returns <var>a</var><sup><var>fl</var></sup> &minus; 1, where
@@ -1987,15 +2288,18 @@ invalidOperation exception.</li>
 <code class="signature">(<a href="#flexpt" id="flexpt">flexpt</a> <var>fl<sub>1</sub></var> <var>fl<sub>2</sub></var>)</code><br>
 </div>
 
+<p><small>
+  C23: <code>pow</code> (7.12.7.5). IEEE 754: pow.
+</small></p>
+
 <p>
   Returns <var>fl<sub>1</sub></var><sup><var>fl<sub>2</sub></var></sup>.
-  The following special cases apply:
 </p>
 
 <table>
 <tr><th>Operation</th><th>Side conditions</th><th>Exceptions</th><th>Return</th></tr>
 <tr><td><code>(flexpt <var>x</var> ±0.0)</code></td>
-    <td><var>x</var> is not NaN</td>
+    <td><var>x</var> is not signaling NaN</td>
     <td></td>
     <td>1.0</td>
 </tr>
@@ -2096,24 +2400,19 @@ invalidOperation exception.</li>
 </tr>
 </table>
 
-<p>
-  Let <var>nan</var> be a quiet NaN.
-  It is unspecified if <code>(flexpt <var>nan</var> ±0.0)</code>
-  returns <code>1.0</code> or a NaN.
-  It is unspecified if <code>(flexpt 1.0 <var>nan</var>)</code>
-  returns <code>1.0</code> or a NaN.
-</p>
-
 <div class="boxed">
-<p>
-  <span class="boxed-tag">Rationale:</span>
-  IEEE 754 mandates that <code>(flexpt <var>nan</var> ±0.0)</code>
-  and <code>(flexpt 1.0 <var>nan</var>)</code>
-  returns <code>1.0</code>. This rule allows for the usual Scheme
-  rule, where an inexact operation on NaNs returns NaN, while also
-  allowing for an implementation to FFI into an IEEE 754 math library,
-  which provides this rule.
-</p>
+  <p><span class="boxed-tag">Note</span>:
+   The <span class="report-name">R<sup>7</sup>RS</span> (and other reports)
+   specify <code>expt</code> to calculate e<sup><var>z</var><sub>2</sub>
+   log(<var>z</var><sub>1</sub>)</sup>. IEEE 754’s powr function is
+   specified as e<sup><var>y</var> log(<var>x</var>)</sup>, which sounds
+   like it would be the equivalent to the standard <code>expt</code>,
+   but this computes the real logarithm. Hence, the power function does
+   not allow for negative values of <var>x</var>, and would make
+   some constructions like powr(&minus;2.0,3.0) return
+   a NaN instead of the expected &minus;8.0. Thus this procedure
+   is based off of IEEE 754’s pow.
+ </p>
 </div>
 
 <h3 id="logarithms"><a href="#logarithms"></a>Logarithms</h3>
@@ -2124,6 +2423,12 @@ invalidOperation exception.</li>
 <code class="signature">(<a href="#fllog2"  id="fllog2">fllog2</a> <var>fl</var>)</code><br>
 <code class="signature">(<a href="#fllog10" id="fllog10">fllog10</a> <var>fl</var>)</code><br>
 </div>
+
+<p><small>
+  C23: <code>log</code> (7.12.6.11), <code>log2</code> (7.12.6.15),
+       <code>log10</code> (7.12.6.12).
+  IEEE 754: log, log2, log10.
+</small></p>
 
 <p>
   Returns log<sub><var>a</var></sub>(<var>fl</var>), where <var>a</var>
@@ -2150,6 +2455,11 @@ invalidOperation exception.</li>
 <code class="signature">(<a href="#fllog10p1" id="fllog10p1">fllog10+1</a> <var>fl</var>)</code><br>
 </div>
 
+<p><small>
+  C23: <code>logp1</code> (7.12.6.14), <code>log2p1</code> (7.12.6.16), <code>log10p1</code> (7.12.6.13).
+  IEEE 754: logp1, log2p1, log10p1.
+</small></p>
+
 <p>
   Returns log<sub><var>a</var></sub>(<var>fl</var> + 1), where <var>a</var>
   is respectively the mathematical constant <var>e</var>, 2, or 10.
@@ -2167,6 +2477,7 @@ invalidOperation exception.</li>
 <table>
 <tr><th>Operation</th><th>Side conditions</th><th>Exceptions</th><th>Return</th></tr>
 <tr><td><code>(L+1 +inf.0)</code></td><td></td><td></td><td><code>+inf.0</code></td></tr>
+<tr><td><code>(L+1 ±0.0)</code></td><td></td><td></td><td><code>±0.0</code></td></tr>
 <tr><td><code>(L+1 -1.0)</code></td><td></td><td>divideByZero</td><td><code>-inf.0</code></td></tr>
 <tr><td><code>(L+1 x)</code></td><td><var>x</var> &lt; &minus;1</td><td>invalidOperation</td><td>NaN</td></tr>
 </table>
@@ -2197,8 +2508,9 @@ invalidOperation exception.</li>
 <code class="signature">(<a href="#flcbrt"   id="flcbrt">flcbrt</a> <var>fl</var>)</code><br>
 </div>
 
-<p>Calculate <var>fl</var><sup>1/3</sup>. When passed a zero or an
-   infinity, returns the argument.</p>
+<p><small>C23: <code>cbrt</code> (7.12.7.1).</small></p>
+
+<p>Calculate <var>fl</var><sup>1/3</sup>.</p>
 
 <table>
 <tr><th>Operation</th><th>Side conditions</th><th>Exceptions</th><th>Return</th></tr>
@@ -2211,18 +2523,33 @@ invalidOperation exception.</li>
 <code class="signature">(<a href="#flcompound"   id="flcompound">flcompound</a> <var>fl</var> <var>n</var>)</code><br>
 </div>
 
+<p><small>
+  C23: <code>compoundn</code> (7.12.7.2).
+  IEEE 754: compound.
+</small></p>
+
 <p>Calculate (1 + <var>fl</var>)<sup>n</sup>. It is expected that
    this function is more accurate than
    <code>(flexpt (fl+ 1.0 <var>fl</var>) <var>n</var>)</code>
-   when <var>fl</var> is small. The following special cases apply:
+   when <var>fl</var> is small.
 </p>
 
 <table>
 <tr><th>Operation</th><th>Side conditions</th><th>Exceptions</th><th>Return</th></tr>
-<tr><td><code>(flcompound <var>x</var> 0.0)</code></td>
+<tr><td><code>(flcompound <var>x</var> 0)</code></td>
     <td><var>x</var> ≥ -1</td>
     <td></td>
-    <td>1.0</td>
+    <td><code>1.0</code></td>
+</tr>
+<tr><td><code>(flcompound ±0.0 <var>x</var>)</code></td>
+    <td></td>
+    <td></td>
+    <td><code>1.0</code></td>
+</tr>
+<tr><td><code>(flcompound +nan.0 0)</code></td>
+    <td>NaN is quiet</td>
+    <td></td>
+    <td><code>1.0</code></td>
 </tr>
 <tr><td><code>(flcompound <var>x</var> <var>n</var>)</code></td>
     <td><var>x</var> &lt; -1</td>
@@ -2250,23 +2577,25 @@ invalidOperation exception.</li>
     <td><code>+0.0</code></td>
 </tr>
 </table>
-<p>
-  Let <var>nan</var> be a quiet NaN.
-  It is unspecified if <code>(flcompound <var>nan</var> ±0.0)</code>
-  returns <code>1.0</code> or NaN.
-</p>
-
 <div class="feature">
 <span class="category">(srfi 276 ⟨library⟩)<br>procedure</span>
 <code class="signature">(<a href="#flhypot"   id="flhypot">flhypot</a> <var>fl<sub>1</sub></var> <var>fl<sub>2</sub></var>)</code><br>
 </div>
+
+<p><small>
+  C23: <code>hypot</code> (7.12.7.4). IEEE 754: hypot.
+</small></p>
 
 <p>
   Calculate √(<var>fl<sub>1</sub></var><sup>2</sup> + <var>fl<sub>2</sub></var><sup>2</sup>).
 </p>
 
 <p>
-  The following special cases also apply when the arguments are flipped.
+  For given flonums <var>x</var> and <var>y</var>,
+  <code>(flhypot <var>x</var> <var>y</var>)</code>, 
+  <code>(flhypot <var>y</var> <var>x</var>)</code>, and
+  <code>(flhypot <var>x</var> (<a href="#flminus">fl-</a> <var>y</var>))</code>
+  must evaluate to the same flonum (in the sense of <code>eqv?</code>).
 </p>
 
 <table>
@@ -2279,6 +2608,10 @@ invalidOperation exception.</li>
 <span class="category">(srfi 276 ⟨library⟩)<br>procedure</span>
 <code class="signature">(<a href="#flrsqrt"   id="flrsqrt">flrsqrt</a> <var>fl</var>)</code><br>
 </div>
+
+<p><small>
+  C23: <code>rsqrt</code> (7.12.7.9). IEEE 754: rSqrt.
+</small></p>
 
 <p>
   Calculates 1/√<var>fl</var>.
@@ -2303,6 +2636,10 @@ invalidOperation exception.</li>
 <code class="signature">(<a href="#flsqrt"   id="flsqrt">flsqrt</a> <var>fl</var>)</code><br>
 </div>
 
+<p><small>
+  C23: <code>sqrt</code> (7.12.7.10). IEEE 754: squareRoot.
+</small></p>
+
 <p>
   Returns √<var>fl</var>.
 </p>
@@ -2319,6 +2656,10 @@ invalidOperation exception.</li>
 <code class="signature">(<a href="#flpown" id="flpown">flpown</a> <var>fl</var> <var>n</var>)</code><br>
 </div>
 
+<p><small>
+  C23: <code>pown</code> (7.12.7.6). IEEE 754: pown.
+</small></p>
+
 <p>
   Return <var>fl</var> raised to the power of <var>n</var>.
 </p>
@@ -2326,9 +2667,9 @@ invalidOperation exception.</li>
 <table>
 <tr><th>Operation</th><th>Side conditions</th><th>Exceptions</th><th>Return</th></tr>
 <tr><td><code>(flpown <var>x</var> 0)</code></td>
+    <td><var>x</var> is not signaling NaN</td>
     <td></td>
-    <td></td>
-    <td>1.0</td>
+    <td><code>1.0</code></td>
 </tr>
 <tr><td><code>(flpown ±0.0 <var>n</var>)</code></td>
     <td><var>n</var> &lt; 0, <var>n</var> odd</td>
@@ -2386,6 +2727,9 @@ invalidOperation exception.</li>
 <span class="category">(srfi 276 ⟨library⟩)<br>procedure</span>
 <code class="signature">(<a href="#flroot" id="flroot">flroot</a> <var>fl</var> <var>n</var>)</code><br>
 </div>
+<p><small>
+  C23: <code>rootn</code> (7.12.7.8). IEEE 754: rootn.
+</small></p>
 
 <p>
   Returns the <var>n</var>th root of <var>fl</var>.
@@ -2424,6 +2768,10 @@ invalidOperation exception.</li>
 <tr><td><code>(flroot +inf.0 <var>n</var>)</code></td>
     <td><var>n</var> &lt; 0</td>
     <td></td>
+    <td><code>+0.0</code></td></tr>
+<tr><td><code>(flroot -inf.0 <var>n</var>)</code></td>
+    <td><var>n</var> &lt; 0, <var>n</var> odd</td>
+    <td></td>
     <td><code>-0.0</code></td></tr>
 <tr><td><code>(flroot -inf.0 <var>n</var>)</code></td>
     <td><var>n</var> even, <var>n</var> &lt; 0</td>
@@ -2437,6 +2785,14 @@ invalidOperation exception.</li>
     <td><var>x</var> &lt; 0, <var>n</var> even</td>
     <td>invalidOperation</td>
     <td>NaN</td></tr>
+<tr><td><code>(flroot ±0.0 <var>n</var>)</code></td>
+    <td><var>n</var> even</td>
+    <td>divideByZero</td>
+    <td><code>+inf.0</code></td></tr>
+<tr><td><code>(flroot ±0.0 <var>n</var>)</code></td>
+    <td><var>n</var> odd</td>
+    <td>divideByZero</td>
+    <td><code>±inf.0</code></td></tr>
 </table>
 
 <h3 id="trigonometric"><a href="#trigonometric"></a>Trigonometric functions</h3>
@@ -2453,6 +2809,10 @@ invalidOperation exception.</li>
 <code class="signature">(<a href="#fltan" id="fltan">fltan</a> <var>fl</var>)</code><br>
 </div>
 
+<p><small>
+  C23: <code>sin</code> (7.12.4.6), <code>cos</code> (7.12.4.5), <code>tan</code> (7.12.4.7). IEEE 754: sin, cos, tan.
+</small></p>
+
 <p>
   Return the respective value at that point for the trigonometric function,
   with the argument measured in radians.
@@ -2466,6 +2826,7 @@ invalidOperation exception.</li>
 <table>
 <tr><th>Operation</th><th>Side conditions</th><th>Exceptions</th><th>Return</th></tr>
 <tr><td><code>(flsin ±0.0)</code></td><td></td><td></td><td><code>±0.0</code></td></tr>
+<tr><td><code>(flcos ±0.0)</code></td><td></td><td></td><td><code>1.0</code></td></tr>
 <tr><td><code>(fltan ±0.0)</code></td><td></td><td></td><td><code>±0.0</code></td></tr>
 </table>
 
@@ -2473,6 +2834,10 @@ invalidOperation exception.</li>
 <span class="category">(srfi 276 ⟨library⟩)<br>procedure</span>
 <code class="signature">(<a href="#sinpi" id="sinpi">flsinpi</a> <var>fl</var>)</code><br>
 </div>
+
+<p><small>
+  C23: <code>sinpi</code> (7.12.4.6). IEEE 754: sinPi.
+</small></p>
 
 <p>Return sin(π<var>fl</var>). This procedure should be odd.</p>
 
@@ -2488,6 +2853,10 @@ invalidOperation exception.</li>
 <code class="signature">(<a href="#cospi" id="cospi">flcospi</a> <var>fl</var>)</code><br>
 </div>
 
+<p><small>
+  C23: <code>cospi</code> (7.12.4.5). IEEE 754: cosPi.
+</small></p>
+
 <p>Return cos(π<var>fl</var>). This procedure should be even.</p>
 
 <table>
@@ -2500,6 +2869,10 @@ invalidOperation exception.</li>
 <span class="category">(srfi 276 ⟨library⟩)<br>procedure</span>
 <code class="signature">(<a href="#tanpi" id="tanpi">fltanpi</a> <var>fl</var>)</code><br>
 </div>
+
+<p><small>
+  C23: <code>tanpi</code> (7.12.4.7). IEEE 754: tanPi.
+</small></p>
 
 <p>
   Return the value of tan(π<var>fl</var>). This procedure should be odd.
@@ -2528,7 +2901,7 @@ invalidOperation exception.</li>
     <td><code>-0.0</code></td>
 </tr>
 <tr><td><code>(fltanpi <var>x</var>)</code></td>
-    <td><var>x</var> = <var>n</var> + ½, <var>n</var> <var>n</var> even</td>
+    <td><var>x</var> = <var>n</var> + ½, <var>n</var> even</td>
     <td>divideByZero</td>
     <td><code>+inf.0</code></td>
 </tr>
@@ -2546,6 +2919,11 @@ invalidOperation exception.</li>
 <code class="signature">(<a href="#flasin" id="flasin">flasin</a> <var>fl</var>)</code><br>
 <code class="signature">(<a href="#flasinpi" id="flasinpi">flasinpi</a> <var>fl</var>)</code><br>
 </div>
+
+<p><small>
+  C23: <code>asin</code> (7.12.4.2), <code>asinpi</code> (7.12.4.9).
+  IEEE 754: asin, asinPi.
+</small></p>
 
 <p>
   Compute the arcsine of the argument.
@@ -2565,6 +2943,11 @@ invalidOperation exception.</li>
 <code class="signature">(<a href="#flacospi" id="flacospi">flacospi</a> <var>fl</var>)</code><br>
 </div>
 
+<p><small>
+  C23: <code>acos</code> (7.12.4.1), <code>acospi</code> (7.12.4.8).
+  IEEE 754: acos, acosPi.
+</small></p>
+
 <p>
   Compute the arccosine of the argument.
   The function <code>flacospi</code> is defined as acos(<var>fl</var>)/π and has the
@@ -2582,6 +2965,11 @@ invalidOperation exception.</li>
 <code class="signature">(<a href="#flatan" id="flatan">flatan</a> [<var>fl<sub>1</sub></var>] <var>fl<sub>2</sub></var>)</code><br>
 <code class="signature">(<a href="#flatanpi" id="flatanpi">flatanpi</a> [<var>fl<sub>1</sub></var>] <var>fl<sub>2</sub></var>)</code><br>
 </div>
+
+<p><small>
+  C23: <code>atan</code> (7.12.4.3), <code>atanpi</code> (7.12.4.10).
+  IEEE 754: atan, atanPi.
+</small></p>
 
 <p>
   When given one argument, compute the arctan of the argument. At
@@ -2621,7 +3009,8 @@ invalidOperation exception.</li>
 </table>
 
 <p>The function <code>flatanpi</code> is the same as <code>flatan</code>
-   except that the output of atan is divided by π.
+   except that the output of atan is divided by π. The special cases
+   apply mutatis mutandis.
 </p>
 
 <h3 id="hyperbolic"><a href="#hyperbolic"></a>Hyperbolic functions</h3>
@@ -2629,6 +3018,10 @@ invalidOperation exception.</li>
 <span class="category">(srfi 276 ⟨library⟩)<br>procedure</span>
 <code class="signature">(<a href="#flsinh" id="flsinh">flsinh</a> <var>fl</var>)</code>
 </div>
+
+<p><small>
+  C23: <code>sinh</code> (7.12.5.5). IEEE 754: sinh.
+</small></p>
 
 <p>
   Return sinh(<var>fl</var>). This function should be odd.
@@ -2644,6 +3037,10 @@ invalidOperation exception.</li>
 <span class="category">(srfi 276 ⟨library⟩)<br>procedure</span>
 <code class="signature">(<a href="#flcosh" id="flcosh">flcosh</a> <var>fl</var>)</code>
 </div>
+<p><small>
+  C23: <code>cosh</code> (7.12.5.4). IEEE 754: cosh.
+</small></p>
+
 <p>
   Return cosh(<var>fl</var>). This function should be even.
 </p>
@@ -2658,6 +3055,9 @@ invalidOperation exception.</li>
 <span class="category">(srfi 276 ⟨library⟩)<br>procedure</span>
 <code class="signature">(<a href="#fltanh" id="fltanh">fltanh</a> <var>fl</var>)</code>
 </div>
+<p><small>
+  C23: <code>tanh</code> (7.12.5.6). IEEE 754: tanh.
+</small></p>
 <p>
   Return tanh(<var>fl</var>). This function should be odd.
 </p>
@@ -2673,6 +3073,10 @@ invalidOperation exception.</li>
 <code class="signature">(<a href="#flasinh" id="flasinh">flasinh</a> <var>fl</var>)</code>
 </div>
 
+<p><small>
+  C23: <code>asinh</code> (7.12.5.2). IEEE 754: asinh.
+</small></p>
+
 <p>
   Return asinh(<var>fl</var>). This function should be odd.
 </p>
@@ -2687,6 +3091,9 @@ invalidOperation exception.</li>
 <span class="category">(srfi 276 ⟨library⟩)<br>procedure</span>
 <code class="signature">(<a href="#flacosh" id="flacosh">flacosh</a> <var>fl</var>)</code>
 </div>
+<p><small>
+  C23: <code>acosh</code> (7.12.5.1). IEEE 754: acosh.
+</small></p>
 
 <p>
   Return acosh(<var>fl</var>).
@@ -2703,6 +3110,9 @@ invalidOperation exception.</li>
 <span class="category">(srfi 276 ⟨library⟩)<br>procedure</span>
 <code class="signature">(<a href="#flatanh" id="flatanh">flatanh</a> <var>fl</var>)</code>
 </div>
+<p><small>
+  C23: <code>atanh</code> (7.12.5.3). IEEE 754: atanh.
+</small></p>
 <p>
   Return atanh(<var>fl</var>). The function should be odd. The following special cases apply:
 </p>
@@ -2730,6 +3140,10 @@ invalidOperation exception.</li>
 <span class="category">(srfi 276 ⟨library⟩)<br>procedure</span>
 <code class="signature">(<a href="#flerf" id="flerf">flerf</a> <var>fl</var>)</code>
 </div>
+
+<p><small>
+  C23: <code>erf</code> (7.12.8.1).
+</small></p>
 
 <p>Calculate </p>
 <math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
@@ -2767,7 +3181,7 @@ invalidOperation exception.</li>
 </mrow>
 </math>
 
-<p>This function should be odd. The following special cases apply:</p>
+<p>This function should be odd.</p>
 
 <table>
 <tr><th>Operation</th><th>Side conditions</th><th>Return</th></tr>
@@ -2785,9 +3199,11 @@ invalidOperation exception.</li>
 <span class="category">(srfi 276 ⟨library⟩)<br>procedure</span>
 <code class="signature">(<a href="#flerfc" id="flerfc">flerfc</a> <var>fl</var>)</code>
 </div>
+<p><small>
+  C23: <code>erfc</code> (7.12.8.2).
+</small></p>
 
-<p>Calculate 1 &minus; erf(<var>fl</var>).
-   The following special cases apply:</p>
+<p>Calculate 1 &minus; erf(<var>fl</var>).</p>
 <table>
 <tr><th>Operation</th><th>Side conditions</th><th>Return</th></tr>
 <tr><td><code>(flerfc 0.0)</code></td>
@@ -2808,6 +3224,9 @@ invalidOperation exception.</li>
 <span class="category">(srfi 276 ⟨library⟩)<br>procedure</span>
 <code class="signature">(<a href="#flgamma" id="flgamma">flgamma</a> <var>fl</var>)</code>
 </div>
+<p><small>
+  C23: <code>tgamma</code> (7.12.8.4).
+</small></p>
 
 <p> Computes </p>
 
@@ -2837,7 +3256,6 @@ invalidOperation exception.</li>
   </mrow>
 </math>
 
-<p>The following special cases apply:</p>
 <table>
 <tr><th>Operation</th><th>Side conditions</th><th>Exceptions</th><th>Return</th></tr>
 <tr><td><code>(flgamma ±0.0)</code></td>
@@ -2861,10 +3279,12 @@ invalidOperation exception.</li>
 <span class="category">(srfi 276 ⟨library⟩)<br>procedure</span>
 <code class="signature">(<a id="fllog-gamma" href="#fllog-gamma">flloggamma</a> <var>fl</var>)</code>
 </div>
+<p><small>
+  C23: <code>lgamma</code> (7.12.8.3).
+</small></p>
 
 <p>Returns two values: log<sub>e</sub>|Γ(<var>fl</var>)|
-   and the sign of Γ(<var>fl</var>) times 1.0.
-   The following special cases apply:</p>
+   and the sign of Γ(<var>fl</var>) times 1.0. </p>
 
 <table>
 <tr><th>Operation</th><th>Side conditions</th><th>Exceptions</th><th>Return</th></tr>
@@ -2953,9 +3373,7 @@ invalidOperation exception.</li>
 <dt><code>⟨name⟩-correctly-rounded</code> where ⟨name⟩ is a procedure from the
     library</dt>
 <dd>The function ⟨name⟩ is always correctly rounded.
-    (When <code>ieee-754-2019</code> appears, then features corresponding
-     to functions the IEEE 754 be correctly rounded must not
-     appear.)</dd>
+    </dd>
 </dl>
 
 <div class="boxed">
@@ -2992,17 +3410,12 @@ invalidOperation exception.</li>
 </p>
 
 <p>Read the bytes in <var>bv</var> at <var>k</var> as a flonum of this
-   type, with the <var>endianness</var>.
-</p>
-
-<p>The procedure <code>bytevector-flonum-native-ref</code> is equivalent
-   to
-   <code>(bytevector-flonum-ref <var>bv</var> <var>k</var> (native-endianness))</code>.
+   type, with the <var>endianness</var>. The endianness for
+   <code>bytevector-flonum-native-ref</code> is the native endianness.
 </p>
 
 <p>
-   If the value is a NaN, then the NaN should not be coerced into
-   another NaN.
+   If the value is a NaN, then the NaN may be coerced into another NaN.
 </p>
 
 <pre><code>(define bv (make-bytevector f64:fl-byte-width))
@@ -3048,27 +3461,27 @@ invalidOperation exception.</li>
 <p>
   The <code>bytevector-flonum-set!</code> procedure writes <var>fl</var>
   to <var>bv</var> at <var>k</var> with <var>endianness</var>.
+  The endianness for <code>bytevector-flonum-native-set!</code> is
+  the native endianness.
 </p>
 
 <p>
-  The <code>bytevector-flonum-native-set!</code> has the same effect as
-  <code>(bytevector-flonum-set! <var>bv</var> <var>k</var> <var>fl</var> (native-endianness))</code>.
+  This procedure may coerce NaN values into other NaN values.
 </p>
 
 <p>
   This procedure and
   <a href="#bytevector-flonum-ref"><code>bytevector-flonum-ref</code></a>
-  must to round-trip on all non-NaNs. That is, given a non-NaN flonum <var>fl</var>,
+  must round-trip on all non-NaNs. That is, given a non-NaN flonum <var>fl</var>,
 </p>
 
-<pre><code class="example-code">
-  (let ((bv (make-bytevector <a href="#fl-byte-width">fl-byte-width</a>)))
-    (bytevector-flonum-set! bv 0 <var>fl</var>)
-    (eqv? <var>fl</var> (bytevector-flonum-ref bv 0)))
+<pre><code class="example-code"
+>(let ((bv (make-bytevector <a href="#fl-byte-width">fl-byte-width</a>)))
+  (bytevector-flonum-set! bv 0 <var>fl</var>)
+  (eqv? <var>fl</var> (bytevector-flonum-ref bv 0)))
 </code></pre>
 
-<p>always evaluates to <code>#t</code>. These procedures
-should round-trip NaNs.</p>
+<p>always evaluates to <code>#t</code>.</p>
 
 <pre><code
 >(define bv (make-bytevector f32:fl-byte-width))
@@ -3268,6 +3681,11 @@ should round-trip NaNs.</p>
 <code class="signature">(<a href="#current-rounding-mode">current-rounding-mode</a>)</code>
 </div>
 
+<p><small>
+  C23: <code>fegetmode</code> (7.6.5.1). IEEE 754:
+  getBinaryRoundingDirection, getDecimalRoundingDirection.
+</small></p>
+
 <p>
   Returns the current rounding mode. This SRFI defines the following
   symbols which can be returned from this procedure. An implementation
@@ -3381,6 +3799,11 @@ Only the name of ⟨<var>rounding-mode symbol</var>⟩ is significant.
 <code class="signature">(<a href="#set-rounding-mode">set-rounding-mode!</a> <var>rounding-mode</var>)</code>
 </div>
 
+<p><small>
+  C23: <code>fesetmode</code> (7.6.5.4).
+  IEEE 754: setBinaryRoundingDirection, setDecimalRoundingDirection.
+</small></p>
+
 <p>
   Sets the global rounding mode to <var>rounding-mode</var>. On
   implementations with multithreading, the rounding mode should be
@@ -3478,6 +3901,11 @@ Only the name of ⟨<var>flexception symbol</var>⟩ is significant.
 <code class="signature">(<a href="#flexceptions-raisedp">flexceptions-raised?</a> <var>exception-or-list</var> …)</code>
 </div>
 
+<p><small>
+  C23: <code>fetestexcept</code> (7.6.4.7).
+  IEEE 754: testFlags.
+</small></p>
+
 <p>Returns <code>#t</code> if each exception was raised in the
    current exception environment.
 </p>
@@ -3487,6 +3915,11 @@ Only the name of ⟨<var>flexception symbol</var>⟩ is significant.
 <code class="signature">(<a href="#raise-flexceptions">raise-flexceptions!</a> <var>exception-or-list</var> …)</code>
 </div>
 
+<p><small>
+  C23: <code>fesetexcept</code> (7.6.4.4).
+  IEEE 754: raiseFlags.
+</small></p>
+
 <p>
   Raise each exception.
 </p>
@@ -3495,6 +3928,11 @@ Only the name of ⟨<var>flexception symbol</var>⟩ is significant.
 <span class="category">(srfi 276 exceptions)<br>procedure</span>
 <code class="signature">(<a href="#lower-flexceptions">lower-flexceptions!</a> <var>exception-or-list</var> …)</code>
 </div>
+
+<p><small>
+  C23: <code>feclearexcept</code> (7.6.4.1).
+  IEEE 754: lowerFlags.
+</small></p>
 
 <p>
   Lower each exception.
@@ -3514,12 +3952,17 @@ Only the name of ⟨<var>flexception symbol</var>⟩ is significant.
 </p>
 
 <p>
-  Given the same rounding mode, input values,
-  with <code>ieee-754-2019</code> and <code>non-stop</code> as features,
+  Some examples of optimizations that might break compliance with
+  the above paragraph are discussed in section F.9 of C23.
+</p>
+
+<p>
+  Given the same rounding mode, representation, input values, with
+  <code>ieee-754-2019</code> and <code>non-stop</code> as features,
   any set of operations that are correctly rounded will produce the same
   answers on one correctly conforming implementation as on another with
-  the same rounding mode, input values, and features implicating correct
-  rounding.
+  the same rounding mode, representation, input values, and features
+  implicating correct rounding.
 </p>
 
 <h2 id="examples"><a href="#examples"></a>Examples</h2>
@@ -3669,318 +4112,7 @@ Only the name of ⟨<var>flexception symbol</var>⟩ is significant.
   suggestions).
 </p>
 
-<h2 id="appendix1"><a href="#appendix1"></a>Appendix 1: Relationship
-between this SRFI and other standards</h2>
-<p><em>This section is non-normative.</em></p>
-
-<p>This table documents procedures and constants in this SRFI that are
-   based on functions and constants in C23 and IEEE 754.
-   The section and paragraph number of each function/constant in the
-   latest C23 draft (see <a href="#c23">Meneide 2024</a>) is given.
-</p>
-
-<table>
-<tr><th>SRFI</th><th>C23</th><th>IEEE 754</th></tr>
-<tr><td><code><a href="#fl-radix">fl-radix</a></code></td>
-    <td><code>FLT_RADIX</code> (5.2.5.3.3 &para; 31)</td>
-    <td><var>b</var></td>
-</tr>
-<tr><td><code><a href="#fl-precision">fl-precision</a></code></td>
-    <td><code>FLT_MANT_DIG</code> (5.2.5.3.3 &para; 31)</td>
-    <td><var>p</var></td>
-</tr>
-<tr><td><code><a href="#fl-maximum-exponent">fl-maximum-exponent</a></code></td>
-    <td><code>FLT_MAX_EXP</code> (5.2.5.3.3 &para; 31)</td>
-    <td><var>emax</var></td>
-</tr>
-<tr><td><code><a href="#fl-minimum-normalized-exponent">fl-minimum-normalized-exponent</a></code></td>
-    <td><code>FLT_MIN_EXP</code> (5.2.5.3.3 &para; 31)</td>
-    <td><var>emin</var></td>
-</tr>
-<tr><td><code><a href="#fl-greatest">fl-greatest</a></code></td>
-    <td><code>FLT_MAX</code> (5.2.5.3.3 &para; 32)</td></tr>
-<tr><td><code><a href="#fl-least">fl-least</a></code></td>
-    <td><code>FLT_TRUE_MIN</code> (5.2.5.3.3 &para; 33)</td></tr>
-<tr><td><code><a href="#fl-least-normal">fl-least-normal</a></code></td>
-    <td><code>FLT_MIN</code> (5.2.5.3.3 &para; 33)</td></tr>
-<tr><td><code><a href="#fl-epsilon">fl-epsilon</a></code></td>
-    <td><code>FLT_EPSILON</code> (5.2.5.3.3 &para; 33)</td></tr>
-<tr><td><code><a href="#fl-byte-width">fl-byte-width</a></code></td>
-    <td><code>sizeof float</code><td></tr>
-<tr><td><code><a href="#fladjacent">fladjacent</a></code></td>
-    <td><code>nextafter</code> (7.12.11.3)</td>
-    <td>nextUp, nextDown</td>
-</tr>
-<tr><td><code><a href="#flcopysign">flcopysign</a></code></td>
-    <td><code>copysign</code> (7.12.11.1)</td>
-</tr>
-<tr><td><code><a href="#make-flonum">make-flonum</a></code></td>
-    <td><code>scalbn</code> (7.12.7.19)</td>
-    <td>scaleB</td></tr>
-<tr><td><code><a href="#flinteger-fraction">flinteger-fraction</a></code></td>
-    <td><code>modf</code> (7.12.6.18)</td>
-</tr>
-<tr><td><code><a href="#flexponent">flexponent</a></code></td>
-    <td><code>logb</code> (7.12.6.17)</td>
-    <td>logB</td>
-</tr>
-<tr><td><code><a href="#flnormalized-fraction-exponent">flnormalized-fraction-exponent</a></code></td>
-    <td><code>frexp</code> (7.12.6.7)</td>
-</tr>
-<tr><td><code><a href="#flinteger-exponent">flinteger-exponent</a></code></td>
-    <td><code>ilogb</code> (7.12.6.8)</td>
-    <td>logB</td></tr>
-<tr><td><code><a href="#fl-integer-exponent-zero">fl-integer-exponent-zero</a></code></td>
-    <td><code>FP_ILOGB0</code> (7.12 &para; 18)</td></tr>
-<tr><td><code><a href="#fl-integer-exponent-nan">fl-integer-exponent-nan</a></code></td>
-    <td><code>FP_ILOGBNAN</code> (7.12 &para; 18)</td></tr>
-<tr><td><code><a href="#flsign-negativep">flsign-negative?</a></code></td>
-    <td><code>signbit</code> (7.12.3.7)</td>
-    <td>isSignMinus</td></tr>
-<tr><td><code><a href="#flonum-comp">fl=?</a></code></td>
-    <td><code>=</code> (F.9.4)</td>
-    <td>compareQuietEqual</td></tr>
-<tr><td><code><a href="#flonum-comp">fl&lt;?</a></code>
-        <code>fl&lt;=?</code>, etc.</td>
-    <td><code>&lt;</code>, <code>&lt;=</code>, etc. (F.9.4)</td>
-    <td>compareSignalingGreater,<br>compareSignalingGreaterEqual,<br> etc.</td></tr>
-<tr><td><code><a href="#flonum-total-comp">total=?</a></code>, etc.</td>
-    <td><code>totalorder</code> (F.10.12.2)</td>
-    <td>totalOrder</td></tr>
-<tr><td><code><a href="#flunorderedp">flunordered?</a></code></td>
-    <td><code>isunordered</code> (7.12.17.6)</td>
-    <td>compareQuietUnordered</td></tr>
-<tr><td><code><a href="#flzerop">flzero?</a></code></td>
-    <td><code>iszero</code> (7.12.3.10)</td>
-    <td>isZero</td></tr>
-<tr><td><code><a href="#flfinitep">flfinite?</a></code></td>
-    <td><code>isfinite</code> (7.12.3.3)</td>
-    <td>isFinite</td>
-</tr>
-<tr><td><code><a href="#flinfinitep">flinfinite?</a></code></td>
-    <td><code>isinf</code> (7.12.3.4)</td>
-    <td>isInfinite</td>
-</tr>
-<tr><td><code><a href="#flnanp">flnan?</a></code></td>
-    <td><code>isnan</code> (7.12.3.5)</td>
-    <td>isNaN</td></tr>
-<tr><td><code><a href="#flnormalp">flnormal?</a></code></td>
-    <td><code>isnormal</code> (7.12.3.6)</td>
-    <td>isNormal</td></tr>
-<tr><td><code><a href="#flsubnormalp">flsubnormal?</a></code></td>
-    <td><code>issubnormal</code> (7.12.3.9)</td>
-    <td>isSubnormal</td></tr>
-
-<tr><td><code><a href="#flmax">flmax</a></code>, <code>flmin</code></td>
-    <td><code>fmaximum</code>,<br> <code>fminimum</code><br>
-        (7.12.12.4, F.10.9.4)</td>
-    <td>maximum,<br> minimum</td></tr>
-<tr><td><code><a href="#flmax">max-abs</a></code>, <code>min-abs</code></td>
-    <td><code>fmaximum_mag</code>,<br> <code>fminimum_mag</code><br>
-        (7.12.2.8)</td>
-    <td>maximumMagnitude,<br> minimumMagnitude</td></tr>
-<tr><td><code><a href="#flmax">max-filter-nans</a></code>,<br> <code>min-filter-nans</code></td>
-    <td><code>fmaximum_num</code>,<br> <code>fminimum_num</code><br>
-        (7.12.12.5, F.10.9.5)</td>
-    <td>maximumNumber,<br> minimumNumber</td></tr>
-<tr><td><code><a href="#flmax">max-abs-filter-nans</a></code>,<br> <code>min-abs-filter-nans</code></td>
-    <td><code>fmaximum_num_mag</code>,<br> <code>fminimum_num_mag</code><br>
-        (7.12.12.7)</td>
-    <td>maximumMagnitudeNumber,<br> minimumMagnitudeNumber</td></tr>
-
-<tr><td><code><a href="#flplus">fl+</a></code></td>
-    <td><code>+</code> (6.5.7)</td>
-    <td>addition</td></tr>
-<tr><td><code><a href="#flminus">fl-</a></code></td>
-    <td><code>-</code> (6.5.7)</td>
-    <td>subtraction, negate</td></tr>
-<tr><td><code><a href="#fltimes">fl*</a></code></td>
-    <td><code>*</code> (6.5.6)</td>
-    <td>multiplication</td></tr>
-<tr><td><code><a href="#fldivide">fl/</a></code></td>
-    <td><code>/</code> (6.5.6)</td>
-    <td>multiplication</td></tr>
-<tr><td><code><a href="#flfma">fl+*</a></code></td>
-    <td><code>fma</code> (7.12.13.1)</td>
-    <td>fusedMultiplyAdd</td></tr>
-<tr><td><code><a href="#flabs">flabs</a></code></td>
-    <td><code>fabs</code> (7.12.7.3)</td>
-    <td>abs</td></tr>
-<tr><td><code><a href="#flposdiff">flposdiff</a></code></td>
-    <td><code>fdim</code> (7.12.12.1)</td>
-</tr>
-<tr><td><code><a href="#flfloor">flfloor</a></code></td>
-    <td><code>floor</code> (7.12.9.2)</td>
-    <td>roundToIntegralTowardNegative</td></tr>
-<tr><td><code><a href="#flceiling">flceiling</a></code></td>
-    <td><code>ceil</code> (7.12.9.1)</td>
-    <td>roundToIntegralTowardPositive</td></tr>
-<tr><td><code><a href="#fltruncate">fltruncate</a></code></td>
-    <td><code>trunc</code> (7.12.9.9)</td>
-    <td>roundToIntegralTowardZero</td></tr>
-<tr><td><code><a href="#flround">flround</a></code></td>
-    <td><code>roundeven</code> (7.12.9.8)</td>
-    <td>roundToIntegralTiesToEven</td></tr>
-<tr><td><code><a href="#flround-away">flround-away</a></code></td>
-    <td><code>round</code> (7.12.9.6)</td>
-    <td>roundToIntegralTiesToAway</td></tr>
-<tr><td><code><a href="#fltruncate-remainder">fltruncate-remainder</a></code></td>
-    <td><code>fmod</code> (7.12.10.1)</td></tr>
-<tr><td><code><a href="#flremquo">flremquo</a></code></td>
-    <td><code>remquo</code> (7.12.10.3)</td>
-</tr>
-<tr><td><code><a href="#flround-remainder">flround-remainder</a></code></td>
-    <td><code>remainder</code> (7.12.10.2)</td>
-    <td>remainder</td></tr>
-<tr><td><code><a href="#flexp">flexp</a></code></td>
-    <td><code>exp</code> (7.12.6.1)</td>
-    <td>exp</td></tr>
-<tr><td><code><a href="#flexp2">flexp2</a></code></td>
-    <td><code>exp2</code> (7.12.6.4)</td>
-    <td>exp2</td></tr>
-<tr><td><code><a href="#flexp10">flexp10</a></code></td>
-    <td><code>exp10</code> (7.12.6.2)</td>
-    <td>exp10</td></tr>
-<tr><td><code><a href="#flexpm1">flexp-1</a></code></td>
-    <td><code>expm1</code> (7.12.6.6)</td>
-    <td>expm1</td></tr>
-<tr><td><code><a href="#flexp2m1">flexp2-1</a></code></td>
-    <td><code>exp2m1</code> (7.12.6.5)</td>
-    <td>exp2m1</td></tr>
-<tr><td><code><a href="#flexp10m1">flexp10-1</a></code></td>
-    <td><code>exp10m1</code> (7.12.6.3)</td>
-    <td>exp10m1</td></tr>
-<tr><td><code><a href="#flexpt">flexpt</a></code></td>
-    <td><code>pown</code> (7.12.7.6),<br>
-        <code>pow</code> (7.12.7.5)</td>
-    <td>pown, pow</td></tr>
-<tr><td><code><a href="#fllog">fllog</a></code></td>
-    <td><code>log</code> (7.12.6.11)</td>
-    <td>log</td></tr>
-<tr><td><code><a href="#fllog2">fllog2</a></code></td>
-    <td><code>log2</code> (7.12.6.15)</td>
-    <td>log2</td></tr>
-<tr><td><code><a href="#fllog10">fllog10</a></code></td>
-    <td><code>log10</code> (7.12.6.12)</td>
-    <td>log10</td></tr>
-<tr><td><code><a href="#fllogp1">fllog+1</a></code></td>
-    <td><code>logp1</code> (7.12.6.14)</td>
-    <td>logp1</td></tr>
-<tr><td><code><a href="#fllog2p1">fllog2+1</a></code></td>
-    <td><code>log2p1</code> (7.12.6.16)</td>
-    <td>log2p1</td></tr>
-<tr><td><code><a href="#fllog10p1">fllog10+1</a></code></td>
-    <td><code>log10p1</code> (7.12.6.13)</td>
-    <td>log10p1</td></tr>
-<tr><td><code><a href="#flcbrt">flcbrt</a></code></td>
-    <td><code>cbrt</code> (7.12.7.1)</td></tr>
-<tr><td><code><a href="#flcompound">flcompound</a></code></td>
-    <td><code>compoundn</code> (7.12.7.2)</td>
-    <td>compound</td></tr>
-<tr><td><code><a href="#flhypot">flhypot</a></code></td>
-    <td><code>hypot</code> (7.12.7.4)</td>
-    <td>hypot</td></tr>
-<tr><td><code><a href="#flrsqrt">flrsqrt</a></code></td>
-    <td><code>rsqrt</code> (7.12.7.9)</td>
-    <td>rSqrt</td></tr>
-<tr><td><code><a href="#flsqrt">flsqrt</a></code></td>
-    <td><code>sqrt</code> (7.12.7.10)</td>
-    <td>squareRoot</td>
-</tr>
-<tr><td><code><a href="#flsin">flsin</a></code></td>
-    <td><code>sin</code> (7.12.4.6)</td>
-    <td>sin</td></tr>
-<tr><td><code><a href="#flcos">flcos</a></code></td>
-    <td><code>cos</code> (7.12.4.5)</td>
-    <td>cos</td></tr>
-<tr><td><code><a href="#fltan">fltan</a></code></td>
-    <td><code>tan</code> (7.12.4.7)</td>
-    <td>tan</td></tr>
-<tr><td><code><a href="#flsinpi">flsinpi</a></code></td>
-    <td><code>sinpi</code> (7.12.4.6)</td>
-    <td>sinPi</td></tr>
-<tr><td><code><a href="#flcospi">flcospi</a></code></td>
-    <td><code>cospi</code> (7.12.4.5)</td>
-    <td>cosPi</td></tr>
-<tr><td><code><a href="#fltanpi">fltanpi</a></code></td>
-    <td><code>tanpi</code> (7.12.4.7)</td>
-    <td>tanPi</td></tr>
-<tr><td><code><a href="#flasin">flasin</a></code></td>
-    <td><code>asin</code> (7.12.4.2)</td>
-    <td>asin</td></tr>
-<tr><td><code><a href="#flacos">flacos</a></code></td>
-    <td><code>acos</code> (7.12.4.1)</td>
-    <td>acos</td></tr>
-<tr><td><code><a href="#flatan">flatan</a></code></td>
-    <td><code>atan</code> (7.12.4.3)</td>
-    <td>atan</td></tr>
-<tr><td><code><a href="#flasinpi">flasinpi</a></code></td>
-    <td><code>asinpi</code> (7.12.4.9)</td>
-    <td>asinPi</td></tr>
-<tr><td><code><a href="#flacospi">flacospi</a></code></td>
-    <td><code>acospi</code> (7.12.4.8)</td>
-    <td>acosPi</td></tr>
-<tr><td><code><a href="#flatanpi">flatanpi</a></code></td>
-    <td><code>atanpi</code> (7.12.4.10)</td>
-    <td>atanPi</td></tr>
-<tr><td><code><a href="#flsinh">flsinh</a></code></td>
-    <td><code>sinh</code> (7.12.5.5)</td>
-    <td>sinh</td></tr>
-<tr><td><code><a href="#flcosh">flcosh</a></code></td>
-    <td><code>cosh</code> (7.12.4.4)</td>
-    <td>cosh</td></tr>
-<tr><td><code><a href="#fltanh">fltanh</a></code></td>
-    <td><code>tanh</code> (7.12.4.6)</td>
-    <td>tanh</td></tr>
-<tr><td><code><a href="#flasinh">flasinh</a></code></td>
-    <td><code>asinh</code> (7.12.5.2)</td>
-    <td>asinh</td></tr>
-<tr><td><code><a href="#flacosh">flacosh</a></code></td>
-    <td><code>acosh</code> (7.12.5.1)</td>
-    <td>acosh</td></tr>
-<tr><td><code><a href="#flatanh">flatanh</a></code></td>
-    <td><code>atanh</code> (7.12.5.3)</td>
-    <td>atanh</td></tr>
-<tr><td><code><a href="#flerf">flerf</a></code></td>
-    <td><code>erf</code> (7.12.8.1)</td>
-</tr>
-<tr><td><code><a href="#flerfc">flerfc</a></code></td>
-    <td><code>erfc</code> (7.12.8.2)</td>
-</tr>
-<tr><td><code><a href="#flgamma">flgamma</a></code></td>
-    <td><code>tgamma</code> (7.12.8.4)</td>
-</tr>
-<tr><td><code><a href="#fllog-gamma">fllog-gamma</a></code></td>
-    <td><code>lgamma</code> (7.12.8.3)</td>
-</tr>
-<tr><td><code><a href="#current-rounding-mode">current-rounding-mode</a></code></td>
-    <td><code>fegetmode</code> (7.6.5.1)</td>
-    <td>saveModes</td>
-</tr>
-<tr><td><code><a href="#set-rounding-mode">set-rounding-mode!</a></code></td>
-    <td><code>fesetmode</code> (7.6.5.4)</td>
-    <td>restoreModes</td>
-</tr>
-<tr><td><code><a href="#current-flexceptions">current-flexceptions</a></code>,<br>
-        <code><a href="#flexceptions-raisedp">flexceptions-raised?</a></code>
-</td>
-    <td><code>fetestexcept</code> (7.6.4.7)</td>
-    <td>testFlags</td></tr>
-<tr><td><code><a href="#raise-flexceptions">raise-flexceptions!</a></code></td>
-    <td><code>fesetexcept</code> (7.6.4.4)</td>
-    <td>raiseFlags</td>
-</tr>
-<tr><td><code><a href="#lower-flexceptions">lower-flexceptions!</a></code>
-    </td>
-    <td><code>feclearexcept</code> (7.6.4.1)</td>
-    <td>lowerFlags</td>
-</tr>
-</table>
-
-<p>
-  In addition, some procedures and constants come from POSIX:
-</p>
-
+<h2 id="appendix1"><a href="#appendix1"></a>Appendix 1: Identifiers from POSIX</h2>
 <table>
 <tr><th>SRFI</th><th>POSIX</th></tr>
 <tr><td><code>fl-e</code></td><td><code>M_E</code></td></tr>
@@ -4112,4 +4244,4 @@ between this SRFI and other standards</h2>
   SOFTWARE.</p>
 
   <hr>
-  <address>Editor: <a href="mailto:srfi-editors+at+srfi+dot+schemers+dot+org">Arthur A. Gleckler</a></address></body></html>
+  <address>Editor: <a href="mailto:srfi-editors+at+srfi+dot+schemers+dot+org">Arthur A. Gleckler</a></address></body></htmsinPi
